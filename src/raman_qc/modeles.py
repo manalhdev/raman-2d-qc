@@ -16,8 +16,17 @@ SEED = 0
 
 
 def xgboost(seed=SEED):
-    return XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.1, subsample=0.9,
-                         colsample_bytree=0.8, n_jobs=-1, verbosity=0, random_state=seed)
+    """Hyperparamètres choisis par recherche aléatoire (80-150 essais, 24/11, scripts/optimiser_xgboost_pics.py) :
+    f1 macro groupé 0,71 -> 0,81, surtout grâce au h-BN (rappel 0,49 -> 0,73). 100 % sur les 7 spectres réels
+    à 532 nm dans les deux cas, donc pas de perte sur le réel.
+
+    n_jobs=1 (pas -1) : l'histogramme multithread de XGBoost change le résultat de façon déterministe mais
+    différente selon le nombre de threads (pas juste du bruit) ; figé à 1 pour que ces chiffres soient
+    reproductibles d'une machine à l'autre, cf. note de reproductibilité du README.
+    """
+    return XGBClassifier(n_estimators=303, max_depth=4, learning_rate=0.0318, subsample=0.6044,
+                         colsample_bytree=0.8255, min_child_weight=5, gamma=1.8235,
+                         reg_alpha=2.7334, reg_lambda=0.0202, n_jobs=1, verbosity=0, random_state=seed)
 
 
 def tabpfn(seed=SEED):
