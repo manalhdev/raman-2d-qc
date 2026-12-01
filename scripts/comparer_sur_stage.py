@@ -29,7 +29,7 @@ from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
 import empreintes as EM
 import regles_fiche as RF
 
-COLONNES = dict(id="identifiant", source="source", materiau="materiau", echantillon="echantillon")
+COLONNES = dict(id="spectre_id", source="source", materiau="materiau", echantillon="echantillon")
 GRILLE = np.arange(100, 3001, 4.0)
 
 

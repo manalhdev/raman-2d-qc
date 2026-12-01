@@ -12,7 +12,7 @@ from scipy.signal import find_peaks, peak_widths, savgol_filter
 # ---------------------------------------------------------------- préparation (P1-P4)
 def preparer(x, y):
     """x en cm-1 (pas quelconque), y intensité. Renvoie x, y propre (pas de 1 cm-1), bruit σ."""
-    ok = np.isfinite(x) & np.isfinite(y)
+    ok = np.isfinite(x) & np.isfinite(y) & (x >= 80)  # choix : on coupe la raie laser (0 cm-1) et le filtre
     x, y = x[ok], y[ok]
     o = np.argsort(x)
     x, y = x[o], y[o]
