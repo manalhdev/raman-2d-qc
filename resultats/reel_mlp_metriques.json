@@ -1,119 +1,5 @@
 {
-  "sans_synthetique": {
-    "avec_synthetique": false,
-    "n_echantillons": 242,
-    "materiaux": [
-      "MoS2",
-      "MoSe2",
-      "WS2",
-      "WSe2",
-      "graphene",
-      "graphite",
-      "h-BN",
-      "oxyde de graphene"
-    ],
-    "acc_famille": 0.9242424242424242,
-    "acc_materiau": 0.9134199134199135,
-    "confusion_famille": [
-      [
-        976,
-        1,
-        1
-      ],
-      [
-        1,
-        305,
-        1
-      ],
-      [
-        70,
-        31,
-        0
-      ]
-    ],
-    "rapport_famille": [
-      {
-        "famille": "TMD",
-        "precision": 0.9321872015281757,
-        "rappel": 0.9979550102249489,
-        "f1": 0.9639506172839506,
-        "support": 978
-      },
-      {
-        "famille": "carbone",
-        "precision": 0.9050445103857567,
-        "rappel": 0.993485342019544,
-        "f1": 0.9472049689440994,
-        "support": 307
-      },
-      {
-        "famille": "h-BN",
-        "precision": 0.0,
-        "rappel": 0.0,
-        "f1": 0.0,
-        "support": 101
-      }
-    ],
-    "rapport_materiau": [
-      {
-        "materiau": "MoS2",
-        "precision": 0.9201557935735151,
-        "rappel": 0.9957850368809273,
-        "f1": 0.9564777327935222,
-        "support": 949
-      },
-      {
-        "materiau": "MoSe2",
-        "precision": 1.0,
-        "rappel": 0.8888888888888888,
-        "f1": 0.9411764705882353,
-        "support": 9
-      },
-      {
-        "materiau": "WS2",
-        "precision": 0.42857142857142855,
-        "rappel": 0.75,
-        "f1": 0.5454545454545454,
-        "support": 4
-      },
-      {
-        "materiau": "WSe2",
-        "precision": 1.0,
-        "rappel": 0.375,
-        "f1": 0.5454545454545454,
-        "support": 16
-      },
-      {
-        "materiau": "graphene",
-        "precision": 0.906060606060606,
-        "rappel": 0.9933554817275747,
-        "f1": 0.94770206022187,
-        "support": 301
-      },
-      {
-        "materiau": "graphite",
-        "precision": 0.0,
-        "rappel": 0.0,
-        "f1": 0.0,
-        "support": 1
-      },
-      {
-        "materiau": "h-BN",
-        "precision": 0.0,
-        "rappel": 0.0,
-        "f1": 0.0,
-        "support": 101
-      },
-      {
-        "materiau": "oxyde de graphene",
-        "precision": 0.8333333333333334,
-        "rappel": 1.0,
-        "f1": 0.9090909090909091,
-        "support": 5
-      }
-    ]
-  },
-  "avec_synthetique": {
+  "minimal_plus_fix_ecart": {
     "avec_synthetique": true,
     "n_echantillons": 242,
     "materiaux": [
@@ -126,8 +12,8 @@
       "h-BN",
       "oxyde de graphene"
     ],
-    "acc_famille": 0.9754689754689755,
-    "acc_materiau": 0.9660894660894661,
+    "acc_famille": 0.9747474747474747,
+    "acc_materiau": 0.9538239538239538,
     "confusion_famille": [
       [
         976,
@@ -135,9 +21,9 @@
         1
       ],
       [
-        0,
-        305,
-        2
+        2,
+        304,
+        1
       ],
       [
         0,
@@ -148,32 +34,32 @@
     "rapport_famille": [
       {
         "famille": "TMD",
-        "precision": 1.0,
+        "precision": 0.9979550102249489,
         "rappel": 0.9979550102249489,
-        "f1": 0.9989764585465711,
+        "f1": 0.9979550102249489,
         "support": 978
       },
       {
         "famille": "carbone",
-        "precision": 0.9077380952380952,
-        "rappel": 0.993485342019544,
-        "f1": 0.9486780715396578,
+        "precision": 0.9074626865671642,
+        "rappel": 0.990228013029316,
+        "f1": 0.9470404984423676,
         "support": 307
       },
       {
         "famille": "h-BN",
-        "precision": 0.9594594594594594,
+        "precision": 0.9726027397260274,
         "rappel": 0.7029702970297029,
-        "f1": 0.8114285714285714,
+        "f1": 0.8160919540229884,
         "support": 101
       }
     ],
     "rapport_materiau": [
       {
         "materiau": "MoS2",
-        "precision": 0.9895506792058516,
-        "rappel": 0.9978925184404637,
-        "f1": 0.9937040923399791,
+        "precision": 0.9893842887473461,
+        "rappel": 0.982086406743941,
+        "f1": 0.9857218402961396,
         "support": 949
       },
       {
@@ -185,23 +71,23 @@
       },
       {
         "materiau": "WS2",
-        "precision": 0.75,
-        "rappel": 0.75,
-        "f1": 0.75,
+        "precision": 0.5,
+        "rappel": 0.25,
+        "f1": 0.3333333333333333,
         "support": 4
       },
       {
         "materiau": "WSe2",
-        "precision": 1.0,
+        "precision": 0.2727272727272727,
         "rappel": 0.375,
-        "f1": 0.5454545454545454,
+        "f1": 0.3157894736842105,
         "support": 16
       },
       {
         "materiau": "graphene",
-        "precision": 0.916923076923077,
-        "rappel": 0.9900332225913622,
-        "f1": 0.952076677316294,
+        "precision": 0.9228395061728395,
+        "rappel": 0.9933554817275747,
+        "f1": 0.9568,
         "support": 301
       },
       {
@@ -213,16 +99,16 @@
       },
       {
         "materiau": "h-BN",
-        "precision": 0.9594594594594594,
+        "precision": 0.9342105263157895,
         "rappel": 0.7029702970297029,
-        "f1": 0.8114285714285714,
+        "f1": 0.8022598870056497,
         "support": 101
       },
       {
         "materiau": "oxyde de graphene",
-        "precision": 0.45454545454545453,
-        "rappel": 1.0,
-        "f1": 0.625,
+        "precision": 0.36363636363636365,
+        "rappel": 0.8,
+        "f1": 0.5000000000000001,
         "support": 5
       }
     ]

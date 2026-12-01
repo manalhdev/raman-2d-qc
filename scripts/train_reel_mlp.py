@@ -24,7 +24,7 @@ from sklearn.model_selection import GroupKFold
 from torch.utils.data import DataLoader, TensorDataset
 
 sys.path.insert(0, str(Path(__file__).parent))
-from features_reelles import charger_data_stage, generer_hbn_synthetique
+from features_reelles import charger_data_stage, generer_hbn_synthetique, COLONNES_MINIMALES
 
 torch.manual_seed(0)
 np.random.seed(0)
@@ -117,9 +117,12 @@ def rapport_par_classe(vrais, preds, noms):
     return lignes
 
 
-def executer(avec_synthetique, n_synth=150):
-    print(f"\n{'='*70}\nMode : {'AVEC' if avec_synthetique else 'SANS'} augmentation synthetique h-BN\n{'='*70}")
+def executer(avec_synthetique, n_synth=150, colonnes=None):
+    print(f"\n{'='*70}\nMode : {'AVEC' if avec_synthetique else 'SANS'} augmentation synthetique h-BN"
+          f"{' (features minimales + fix ecart)' if colonnes is not None else ' (toutes les features)'}\n{'='*70}")
     feats, meta = charger_data_stage()
+    if colonnes is not None:
+        feats = feats[colonnes]
     materiaux = sorted(meta["materiau"].unique())
     mat2idx = {m: i for i, m in enumerate(materiaux)}
     print(f"{len(feats)} spectres reels, {feats.shape[1]} features, {meta['echantillon'].nunique()} echantillons")
@@ -214,19 +217,17 @@ def executer(avec_synthetique, n_synth=150):
 
 
 def main():
-    resultat_sans = executer(avec_synthetique=False)
-    resultat_avec = executer(avec_synthetique=True)
+    resultat_minimal_fix = executer(avec_synthetique=True, colonnes=COLONNES_MINIMALES)
 
-    print(f"\n{'='*70}\nEFFET DE L'AUGMENTATION SYNTHETIQUE h-BN\n{'='*70}")
-    rapport_hbn_sans = next(r for r in resultat_sans["rapport_famille"] if r["famille"] == "h-BN")
-    rapport_hbn_avec = next(r for r in resultat_avec["rapport_famille"] if r["famille"] == "h-BN")
-    print(f"h-BN rappel (famille) : sans={rapport_hbn_sans['rappel']:.3f}  avec={rapport_hbn_avec['rappel']:.3f}")
-    rapport_hbn_mat_sans = next(r for r in resultat_sans["rapport_materiau"] if r["materiau"] == "h-BN")
-    rapport_hbn_mat_avec = next(r for r in resultat_avec["rapport_materiau"] if r["materiau"] == "h-BN")
-    print(f"h-BN rappel (materiau) : sans={rapport_hbn_mat_sans['rappel']:.3f}  avec={rapport_hbn_mat_avec['rappel']:.3f}")
+    print(f"\n{'='*70}\nRESUME : features minimales (23) + fix ecart minimal TMD (24e feature)\n{'='*70}")
+    print(f"Accuracy materiau : {resultat_minimal_fix['acc_materiau']:.3f}  "
+          f"(reference 23 features sans fix = 0.966 ; 47 features = 0.957)")
+    for nom in ["WS2", "WSe2", "MoSe2", "oxyde de graphene", "h-BN"]:
+        r = next(r for r in resultat_minimal_fix["rapport_materiau"] if r["materiau"] == nom)
+        print(f"  {nom:20s} f1={r['f1']:.3f}")
 
     with open(SORTIE / "reel_mlp_metriques.json", "w", encoding="utf-8") as f:
-        json.dump({"sans_synthetique": resultat_sans, "avec_synthetique": resultat_avec}, f, ensure_ascii=False, indent=2)
+        json.dump({"minimal_plus_fix_ecart": resultat_minimal_fix}, f, ensure_ascii=False, indent=2)
     print(f"\nMetriques sauvegardees : {SORTIE / 'reel_mlp_metriques.json'}")
 
 

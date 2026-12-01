@@ -45,33 +45,39 @@ def retirer_rayons_cosmiques(spectre, fenetre=5, seuil_sigma=8.0, largeur_max=2)
     return s
 
 
-def retirer_fond(spectre, grille, fenetre_cm1=150.0):
-    """P2 : fond = minimum glissant (ouverture morphologique), toujours appliqué."""
+def calculer_fond(spectre, grille, fenetre_cm1=150.0):
+    """Fond = minimum glissant (ouverture morphologique)."""
     pas = np.median(np.diff(grille))
     w = max(3, int(round(fenetre_cm1 / pas)))
     if w % 2 == 0:
         w += 1
     minima = minimum_filter1d(spectre, size=w, mode="nearest")
-    fond = maximum_filter1d(minima, size=w, mode="nearest")  # lissage (ouverture)
-    return spectre - fond
+    return maximum_filter1d(minima, size=w, mode="nearest")  # lissage (ouverture)
+
+
+def retirer_fond(spectre, grille, fenetre_cm1=150.0):
+    """P2 : fond = minimum glissant (ouverture morphologique), toujours appliqué."""
+    return spectre - calculer_fond(spectre, grille, fenetre_cm1)
 
 
 def recaler_silicium(grille, spectre_corrige):
-    """P4 : si un pic fin du silicium est vu entre 505 et 535, decale l'axe pour le mettre a 520.7."""
+    """P4 : si un pic fin du silicium est vu entre 505 et 535, decale l'axe pour le mettre a 520.7.
+    Retourne (decalage, hauteur_silicium) -- la hauteur sert de reference d'epaisseur (Q8/Q18/Q46 :
+    rapport pic_matiere/pic_Si), 0.0 si aucun pic de silicium trouve."""
     m = (grille >= ZONE_SILICIUM_DETECTION[0]) & (grille <= ZONE_SILICIUM_DETECTION[1]) & np.isfinite(spectre_corrige)
     if m.sum() < 3:
-        return 0.0
+        return 0.0, 0.0
     s, g = spectre_corrige[m], grille[m]
     s_ok = np.nan_to_num(s, nan=0.0)
     pics, props = find_peaks(s_ok, prominence=0.02 * max(s_ok.max(), 1e-9))
     if len(pics) == 0:
-        return 0.0
+        return 0.0, 0.0
     i_best = pics[np.argmax(props["prominences"])]
     pas = np.median(np.diff(g))
     largeur = peak_widths(s_ok, [i_best], rel_height=0.5)[0][0] * pas
     if largeur > 10:  # pas un pic fin -> pas du silicium
-        return 0.0
-    return POS_SILICIUM - float(g[i_best])
+        return 0.0, 0.0
+    return POS_SILICIUM - float(g[i_best]), float(s_ok[i_best])
 
 
 def zone_couverte(grille, masque_valide, zone, seuil=SEUIL_COUVERTURE):
@@ -110,22 +116,24 @@ def detecter_pics(spectre, grille, sigma_bruit):
 
 
 def preparer_spectre(spectre, grille):
-    """Applique P1-P4 et retourne (pics, grille_recalee, masque_valide, hauteur_max)."""
+    """Applique P1-P4 et retourne (pics, grille_recalee, masque_valide, hauteur_max, fond, hauteur_silicium)."""
     masque_valide = np.isfinite(spectre)
+    fond = np.full(len(spectre), np.nan)
     if masque_valide.sum() < 20:
-        return [], grille, masque_valide, 0.0
+        return [], grille, masque_valide, 0.0, fond, 0.0
 
     s = spectre.copy()
     s[masque_valide] = retirer_rayons_cosmiques(spectre[masque_valide])
-    s[masque_valide] = retirer_fond(s[masque_valide], grille[masque_valide])
+    fond[masque_valide] = calculer_fond(s[masque_valide], grille[masque_valide])
+    s[masque_valide] = s[masque_valide] - fond[masque_valide]
 
-    decalage = recaler_silicium(grille, s)
+    decalage, hauteur_si = recaler_silicium(grille, s)
     g = grille + decalage
 
     sigma_bruit = _mad_sigma(np.diff(s[masque_valide])) / np.sqrt(2) if masque_valide.sum() > 10 else 0.0
     pics, _ = detecter_pics(s, g, sigma_bruit)
     hmax = max([p["hauteur"] for p in pics], default=0.0)
-    return pics, g, masque_valide, hmax
+    return pics, g, masque_valide, hmax, fond, hauteur_si
 
 
 def _pic_max_zone(pics, zone, largeur_max=None):
@@ -264,7 +272,7 @@ def regle_qualite_carbone(pics):
 
 
 def classifier_spectre(spectre, grille):
-    pics, g, masque_valide, _ = preparer_spectre(spectre, grille)
+    pics, g, masque_valide, _, _, _ = preparer_spectre(spectre, grille)
     famille, ambigu = regle_famille(pics, g, masque_valide)
 
     materiau, couches, qualite = "n/a", "n/a", "n/a"
