@@ -1,0 +1,1568 @@
+# Inventaire de C:\Users\SArhab\OneDrive - SLB\Desktop\Raman\raman-2d-qc\data\Raw
+
+
+## Graphene\VAMAS_10008276  (1 fichiers, 581 Mo)
+  - VAMAS TWA 41 Project 11 (1).zip (581 Mo)
+
+## Graphene\Zenodo_15601462  (1 fichiers, 78 Mo)
+  - Supalova_High-Temp_graphene_Hall_probes_dataset.zip (78 Mo)
+    contenu du zip : 572 fichiers
+    [datasets] 1 fichiers, extensions ['.txt'], 2 Ko
+      - ReadMe.txt (2 Ko)
+        | Dataset for 'High-temperature ultra-sensitive FET-based CVD graphene Hall probes'
+        | 
+        | Individual files used for Figures 1-7 and Figure S1-S14 are assembled in the folders, including scripts for processing that were used.
+        | 
+        | Folder fig_1:		SEM images of the fabricated samples
+        | Folder fig_2-4_6:	data from electronic measurements + Python scripts used for processing the data
+        | Folder fig_5:		Raman spectroscopy measurements + Python scripts used for processing the data
+        | Folder fig_7:		Python scripts containing calculations for the models
+        | ... (27 lignes au total)
+    [datasets/fig_1] 3 fichiers, extensions ['.tif'], 6 Mo
+      - S22_HB3_100um.tif (2 Mo)
+        image ou document : ignoré
+      - S55_HB1_100um.tif (2 Mo)
+        image ou document : ignoré
+      - S56_HB1_100um.tif (2 Mo)
+        image ou document : ignoré
+    [datasets/fig_2-4_6] 3 fichiers, extensions ['.py'], 82 Ko
+      - 10um_exposed.py (24 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Thu Apr 13 09:44:00 2023
+        | 
+        | S56 HB2, 1uA, (0,80)V, ferrite magnets (20, 30, 40, 50)mm
+        | np.savetxt('filename.txt', variable, delimiter='\t')
+        | 
+        | @author: linda
+        | ... (474 lignes au total)
+      - 10um_passivated.py (33 Ko)
+        binaire, 64 premiers octets : b'# -*- coding: utf-8 -*-\r\n"""\r\nCreated on Fri May 10 10:05:34 202'
+      - constricted.py (24 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Fri Apr 14 12:33:20 2023
+        | 
+        | S15 HB3, 1uA, (0,80)V, ferrite magnets (20, 30, 40)mm
+        | np.savetxt('filename.txt', variable, delimiter='\t')
+        | 
+        | @author: linda
+        | ... (483 lignes au total)
+    [datasets/fig_2-4_6/20230331_10um_exposed] 163 fichiers, extensions ['.txt'], 1 Mo
+      - M1_20mm_100C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.005169112	-0.000040686	  0.00
+        |   0.10	0.000000	1.000000	0.005167951	-0.000038291	  0.00
+        |   0.20	0.000000	2.000000	0.005185625	-0.000039515	  0.00
+        |   0.30	0.000000	3.000000	0.005197990	-0.000039403	  0.00
+        |   0.40	0.000000	4.000000	0.005216134	-0.000043913	  0.00
+        |   0.50	0.000000	5.000000	0.005249184	-0.000042555	  0.00
+        |   0.60	0.000000	6.000000	0.005411970	-0.000047703	  0.00
+        |   0.70	0.000000	7.000000	0.005603360	-0.000049049	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_110C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.005052095	-0.000048094	  0.00
+        |   0.10	0.000000	1.000000	0.005052501	-0.000050453	  0.00
+        |   0.20	0.000000	2.000000	0.005074173	-0.000050930	  0.00
+        |   0.30	0.000000	3.000000	0.005100668	-0.000051483	  0.00
+        |   0.40	0.000000	4.000000	0.005158301	-0.000051866	  0.00
+        |   0.50	0.000000	5.000000	0.005270399	-0.000051051	  0.00
+        |   0.60	0.000000	6.000000	0.005437307	-0.000055120	  0.00
+        |   0.70	0.000000	7.000000	0.005586091	-0.000056989	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_120C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.004781713	-0.000034340	  0.00
+        |   0.10	0.000000	1.000000	0.004784080	-0.000039060	  0.00
+        |   0.20	0.000000	2.000000	0.004806284	-0.000038528	  0.00
+        |   0.30	0.000000	3.000000	0.004857621	-0.000041700	  0.00
+        |   0.40	0.000000	4.000000	0.004980719	-0.000042530	  0.00
+        |   0.50	0.000000	5.000000	0.005063826	-0.000043539	  0.00
+        |   0.60	0.000000	6.000000	0.005143796	-0.000044317	  0.00
+        |   0.70	0.000000	7.000000	0.005228561	-0.000042508	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_130C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.004655994	-0.000038016	  0.00
+        |   0.10	0.000000	1.000000	0.004669114	-0.000042152	  0.00
+        |   0.20	0.000000	2.000000	0.004678650	-0.000042020	  0.00
+        |   0.30	0.000000	3.000000	0.004705853	-0.000041781	  0.00
+        |   0.40	0.000000	4.000000	0.004791045	-0.000042008	  0.00
+        |   0.50	0.000000	5.000000	0.004902707	-0.000040164	  0.00
+        |   0.60	0.000000	6.000000	0.004993640	-0.000043259	  0.00
+        |   0.70	0.000000	7.000000	0.005049389	-0.000038772	  0.00
+        | ... (162 lignes au total)
+    [datasets/fig_2-4_6/20230403_constricted] 253 fichiers, extensions ['.txt'], 2 Mo
+      - M1_20mm_100C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.001525187	-0.000009202	  0.00
+        |   0.10	0.000000	1.000000	0.001568135	-0.000009107	  0.00
+        |   0.20	0.000000	2.000000	0.001613556	-0.000006756	  0.00
+        |   0.30	0.000000	3.000000	0.001634023	-0.000010647	  0.00
+        |   0.40	0.000000	4.000000	0.001627796	-0.000008521	  0.00
+        |   0.50	0.000000	5.000000	0.001678687	-0.000008527	  0.00
+        |   0.60	0.000000	6.000000	0.001722528	-0.000009073	  0.00
+        |   0.70	0.000000	7.000000	0.001760492	-0.000010282	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_100C_1uA.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.015227069	0.000013290	  0.00
+        |   0.10	0.000000	1.000000	0.015406855	0.000014563	  0.00
+        |   0.20	0.000000	2.000000	0.015694846	0.000009965	  0.00
+        |   0.30	0.000000	3.000000	0.015967423	0.000011683	  0.00
+        |   0.40	0.000000	4.000000	0.016237051	0.000011264	  0.00
+        |   0.50	0.000000	5.000000	0.016522141	0.000009192	  0.00
+        |   0.60	0.000000	6.000000	0.016724196	0.000011565	  0.00
+        |   0.70	0.000000	7.000000	0.017066421	0.000006177	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_110C.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.001506442	-0.000015566	  0.00
+        |   0.10	0.000000	1.000000	0.001516163	-0.000016091	  0.00
+        |   0.20	0.000000	2.000000	0.001535362	-0.000018541	  0.00
+        |   0.30	0.000000	3.000000	0.001562753	-0.000018772	  0.00
+        |   0.40	0.000000	4.000000	0.001603630	-0.000018931	  0.00
+        |   0.50	0.000000	5.000000	0.001662696	-0.000019261	  0.00
+        |   0.60	0.000000	6.000000	0.001688160	-0.000019198	  0.00
+        |   0.70	0.000000	7.000000	0.001711514	-0.000017143	  0.00
+        | ... (162 lignes au total)
+      - M1_20mm_110C_1uA.txt (9 Ko)
+        |   0.00	0.000000	0.000000	0.015124027	0.000014605	  0.00
+        |   0.10	0.000000	1.000000	0.015192694	0.000013177	  0.00
+        |   0.20	0.000000	2.000000	0.015402789	0.000010599	  0.00
+        |   0.30	0.000000	3.000000	0.015623387	0.000013214	  0.00
+        |   0.40	0.000000	4.000000	0.016001448	0.000009236	  0.00
+        |   0.50	0.000000	5.000000	0.016291082	0.000008410	  0.00
+        |   0.60	0.000000	6.000000	0.016552858	0.000007767	  0.00
+        |   0.70	0.000000	7.000000	0.016649920	0.000006758	  0.00
+        | ... (162 lignes au total)
+    [datasets/fig_2-4_6/20240515_10um_passivated] 112 fichiers, extensions ['.txt'], 1 Mo
+      - S44_HB2_M1_20_100C.txt (11 Ko)
+        |   0.00	0.000000000	0.000000	0.071491389	0.000733857	  0.00	138.62
+        |   0.10	0.000000000	1.000000	0.071690660	0.000734069	  0.00	138.62
+        |   0.20	0.000000000	2.000000	0.072280431	0.000746819	  0.00	138.62
+        |   0.30	0.000000000	3.000000	0.072932799	0.000757356	  0.00	138.62
+        |   0.40	0.000000000	4.000000	0.073591894	0.000762199	  0.00	138.62
+        |   0.50	0.000000000	5.000000	0.074505395	0.000773581	  0.00	138.62
+        |   0.60	0.000000000	6.000000	0.075252732	0.000786029	  0.00	138.63
+        |   0.70	0.000000000	7.000000	0.075934868	0.000798569	  0.00	138.63
+        | ... (162 lignes au total)
+      - S44_HB2_M1_20_110C.txt (11 Ko)
+        |   0.00	0.000000000	0.000000	0.071217260	0.000757620	  0.00	142.20
+        |   0.10	0.000000000	1.000000	0.071238327	0.000772329	  0.00	142.20
+        |   0.20	0.000000000	2.000000	0.072265641	0.000772124	  0.00	142.20
+        |   0.30	0.000000000	3.000000	0.072913710	0.000788803	  0.00	142.20
+        |   0.40	0.000000000	4.000000	0.073271685	0.000796895	  0.00	142.20
+        |   0.50	0.000000000	5.000000	0.073795623	0.000806174	  0.00	142.23
+        |   0.60	0.000000000	6.000000	0.074402214	0.000808081	  0.00	142.23
+        |   0.70	0.000000000	7.000000	0.075547614	0.000818453	  0.00	142.23
+        | ... (162 lignes au total)
+      - S44_HB2_M1_20_120C.txt (11 Ko)
+        |   0.00	0.000000000	0.000000	0.071516212	0.000762365	  0.00	146.05
+        |   0.10	0.000000000	1.000000	0.072044728	0.000772249	  0.00	146.05
+        |   0.20	0.000000000	2.000000	0.072687915	0.000775628	  0.00	146.05
+        |   0.30	0.000000000	3.000000	0.073333784	0.000781871	  0.00	146.06
+        |   0.40	0.000000000	4.000000	0.074087469	0.000789625	  0.00	146.06
+        |   0.50	0.000000000	5.000000	0.074683083	0.000803987	  0.00	146.06
+        |   0.60	0.000000000	6.000000	0.075471039	0.000817615	  0.00	146.06
+        |   0.70	0.000000000	7.000000	0.076187369	0.000823954	  0.00	146.06
+        | ... (162 lignes au total)
+      - S44_HB2_M1_20_130C.txt (11 Ko)
+        |   0.00	0.000000000	0.000000	0.071737137	0.000746308	  0.00	149.71
+        |   0.10	0.000000000	1.000000	0.072262947	0.000742137	  0.00	149.71
+        |   0.20	0.000000000	2.000000	0.072880236	0.000744406	  0.00	149.71
+        |   0.30	0.000000000	3.000000	0.073404123	0.000754650	  0.00	149.71
+        |   0.40	0.000000000	4.000000	0.074204067	0.000759197	  0.00	149.75
+        |   0.50	0.000000000	5.000000	0.074896042	0.000774086	  0.00	149.75
+        |   0.60	0.000000000	6.000000	0.075658099	0.000787494	  0.00	149.75
+        |   0.70	0.000000000	7.000000	0.076351364	0.000797055	  0.00	149.75
+        | ... (162 lignes au total)
+    [datasets/fig_5] 4 fichiers, extensions ['.py', '.txt'], 611 Mo
+      - 20230215_transfer_map.txt (99 Mo)
+        | -7.46393E+02	 5.83000E+02	 5.84000E+02	 5.83000E+02	 5.84000E+02	 5.84000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.84000E+02	 5.82000E+02	 5.84000E+02	 5.82000E+02	 5.82000E+02	 5.81
+        | -7.43187E+02	 5.84000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.84000E+02	 5.83000E+02	 5.81000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.83
+        | -7.39982E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.83000E+02	 5.82000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.82
+        | -7.36778E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.84000E+02	 5.82000E+02	 5.84000E+02	 5.83000E+02	 5.84000E+02	 5.86000E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.83
+        | ... (1601 lignes au total)
+      - 20230327_constricted_map.txt (190 Mo)
+        | -7.46393E+02	 5.85000E+02	 5.84000E+02	 5.84000E+02	 5.86000E+02	 5.85000E+02	 5.82000E+02	 5.86000E+02	 5.83000E+02	 5.85000E+02	 5.84000E+02	 5.82000E+02	 5.84000E+02	 5.83000E+02	 5.82000E+02	 5.84
+        | -7.43187E+02	 5.85000E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.84000E+02	 5.84000E+02	 5.84000E+02	 5.84000E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.84
+        | ... (1601 lignes au total)
+      - 20240306_10um_passivated_map.txt (321 Mo)
+        (trop gros pour un aperçu)
+      - Raman_data_processing.py (4 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Thu Feb  2 14:31:00 2023
+        | 
+        | Raman data for graphene - mapping, G/2D ratio
+        | 
+        | @author: linda
+        | """
+        | ... (130 lignes au total)
+    [datasets/fig_7] 1 fichiers, extensions ['.py'], 6 Ko
+      - plot_fig_7.py (6 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Fri Apr 18 15:30:42 2025
+        | 
+        | @author: spaci
+        | """
+        | 
+        | import numpy as np
+        | ... (114 lignes au total)
+    [datasets/fig_S1-S3] 5 fichiers, extensions ['.txt'], 433 Mo
+      - 20230215_10um_transfer_map.txt (99 Mo)
+        | -7.46393E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.83000E+02	 5.84000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.84
+        | -7.43187E+02	 5.84000E+02	 5.81000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.82000E+02	 5.83000E+02	 5.84000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.83000E+02	 5.83000E+02	 5.82
+        | -7.39982E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.82000E+02	 5.85000E+02	 5.83000E+02	 5.81000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.83
+        | -7.36778E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.81000E+02	 5.81000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.81000E+02	 5.83000E+02	 5.84
+        | ... (1601 lignes au total)
+      - 20230221_10um_MA_map.txt (167 Mo)
+        | -7.46393E+02	 5.83000E+02	 5.80000E+02	 5.81000E+02	 5.82000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.84000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.82
+        | -7.43187E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.81000E+02	 5.81000E+02	 5.83000E+02	 5.83000E+02	 5.82000E+02	 5.81000E+02	 5.83000E+02	 5.80000E+02	 5.81000E+02	 5.82000E+02	 5.84
+        | ... (1601 lignes au total)
+      - 20230223_10um_HB_map.txt (167 Mo)
+        | -7.46393E+02	 5.82000E+02	 5.84000E+02	 5.85000E+02	 5.85000E+02	 5.84000E+02	 5.85000E+02	 5.84000E+02	 5.84000E+02	 5.85000E+02	 5.84000E+02	 5.85000E+02	 5.84000E+02	 5.83000E+02	 5.85000E+02	 5.84
+        | -7.43187E+02	 5.84000E+02	 5.83000E+02	 5.84000E+02	 5.84000E+02	 5.83000E+02	 5.82000E+02	 5.82000E+02	 5.82000E+02	 5.85000E+02	 5.83000E+02	 5.83000E+02	 5.84000E+02	 5.83000E+02	 5.84000E+02	 5.82
+        | ... (1601 lignes au total)
+      - 20240306_10um_before_SU-8_spectrum.txt (42 Ko)
+        | -7.46315E+02	 5.86500E+02
+        | -7.43109E+02	 5.85100E+02
+        | -7.39904E+02	 5.85000E+02
+        | -7.36700E+02	 5.85500E+02
+        | -7.33498E+02	 5.84900E+02
+        | -7.30296E+02	 5.85000E+02
+        | -7.27096E+02	 5.85600E+02
+        | -7.23897E+02	 5.85500E+02
+        | ... premières lignes de données :
+        | -7.20699E+02	 5.85700E+02
+        | -7.17503E+02	 5.85400E+02
+        | -7.14307E+02	 5.85300E+02
+        | ... (1601 lignes au total)
+    [datasets/fig_S13] 2 fichiers, extensions ['.bmp', '.xlsx'], 9 Mo
+      - contact-resistance.xlsx (44 Ko)
+        feuille « List1 » : 22 colonnes
+        | nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan
+        | nan ; 25nm 10um ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; 0.0 ; nan
+        | nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; 1e-05 ; 815.4598
+        | nan ; 1e-05 ; 664.8475 ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; 2e-05 ; 1533.4
+        | nan ; 2e-05 ; 1506.0 ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; 3e-05 ; 2260.0
+        | nan ; 3e-05 ; 2332.4 ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; 4e-05 ; 3084.1
+        feuille « List2 » : 17 colonnes
+        | nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan ; nan
+        | nan ; nan ; z návrhu (um) ; reálná-1 (um) ; reálná-2 (um) ; reálná-avg (um) ; Sample1 ; Sample2-1 ; Sample2-2 ; MIN-S2 ; Sample3-1 ; Sample3-2 ; MIN-S3 ; nan ; nan ; nan ; nan
+        | nan ; nan ; 10 ; 7.877 ; nan ; 7.877 ; 810.221252441406 ; 800.423431396484 ; nan ; 800.423431396484 ; 664.0595092773438 ; 665.7009887695312 ; 664.0595092773438 ; nan ; nan ; nan ; nan
+        | nan ; nan ; 20 ; 18.054 ; 17.879 ; 17.9665 ; 1653.5623474121094 ; 1766.2666015625 ; nan ; 1766.2666015625 ; 1626.5066528320312 ; 1620.3793334960938 ; 1620.3793334960938 ; nan ; 756.9447952543487 ; 873
+        | nan ; nan ; 30 ; 27.982 ; 27.932 ; 27.957 ; 2599.6046142578125 ; 2707.4148559570312 ; 2706.16650390625 ; 2706.16650390625 ; 2491.827880859375 ; 3387.3536987304688 ; 2491.827880859375 ; nan ; 863.13255
+        | nan ; nan ; 40 ; 37.959 ; 37.884 ; 37.9215 ; 3379.5732421875 ; 3186.7562255859375 ; 3188.474365234375 ; 3186.7562255859375 ; 3422.570556640625 ; 3189.2784423828125 ; 3189.2784423828125 ; nan ; 705.386
+      - IMAGE036.bmp (9 Mo)
+        image ou document : ignoré
+    [datasets/fig_S16-S18] 3 fichiers, extensions ['.py'], 23 Ko
+      - plot_fig_S16.py (9 Ko)
+        binaire, 64 premiers octets : b'import numpy as np\r\nimport matplotlib.pyplot as plt\r\nfrom scipy.'
+      - plot_fig_S17.py (12 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Thu Apr 17 15:04:07 2025
+        | 
+        | @author: spaci
+        | """
+        | 
+        | import numpy as np
+        | ... (330 lignes au total)
+      - plot_fig_S18.py (2 Ko)
+        | # -*- coding: utf-8 -*-
+        | """
+        | Created on Sun Apr 20 10:03:25 2025
+        | 
+        | @author: spaci
+        | """
+        | 
+        | import numpy as np
+        | ... (71 lignes au total)
+    [datasets/fig_S5-S6] 22 fichiers, extensions ['.png', '.txt', '.xlsx'], 3 Mo
+      - normB_d3mm.txt (488 o)
+        | % Model:              magnets_shifts.mph
+        | % Version:            COMSOL 5.4.0.225
+        | % Date:               Mar 9 2024, 12:06
+        | % Table:              Table 4 - Point Evaluation 1 (mfnc2.normB)
+        | % r (m)                  Magnetic flux density norm (T), Point: (0, 0.0015, 0)
+        | 0.02                     0.18408655489504064
+        | 0.03                     0.14362188274503287
+        | 0.04                     0.11108965340318436
+        | ... (11 lignes au total)
+      - normB_z.xlsx (74 Ko)
+        feuille « 3mm_normB_z_r60 » : 2 colonnes
+        | z (cm) ; normB_r60
+        | -2.69999999999999 ; 0.135926851357374
+        | -2.66804738354927 ; 0.134486302143018
+        | -2.66673242314097 ; 0.134427019038551
+        | -2.65124388291897 ; 0.133728743228813
+        | -2.64341507478663 ; 0.133375796056071
+        feuille « 3mm_normB_z_r50 » : 2 colonnes
+        | z (cm) ; normB_r50
+        | -2.2 ; 0.140894109842365
+        | -2.19672966448152 ; 0.140755184645553
+        | -2.18162849279179 ; 0.140113685536204
+        | -2.16347570725232 ; 0.1393425643151
+        | -2.15156149534036 ; 0.138836461017529
+        feuille « 3mm_normB_z_r40 » : 2 colonnes
+        | z (cm) ; normB_r40
+        | -1.69999999999999 ; 0.149353437729229
+        | -1.69546040475148 ; 0.149180540285253
+        | -1.67805883635955 ; 0.14852555163681
+        | -1.66052761155881 ; 0.14786743096684
+        | -1.658798819394 ; 0.147802264663339
+        feuille « 3mm_normB_z_r30 » : 2 colonnes
+        | z (cm) ; normB_r30
+        | -1.2 ; 0.164108650743328
+        | -1.17507299372646 ; 0.163390026743142
+        | -1.1748688247935 ; 0.163384105147993
+        | -1.17296829510566 ; 0.163328983501793
+        | -1.17080078125 ; 0.163266118860648
+        feuille « 3mm_normB_z_r20 » : 2 colonnes
+        | z (cm) ; normB_r20
+        | -0.7 ; 0.189900100701355
+        | -0.699876929049487 ; 0.189890064385152
+        | -0.695981031069273 ; 0.189832856503383
+        | -0.6938245580536 ; 0.189799347337709
+        | -0.691095568339715 ; 0.189758901410437
+      - XY_normB_r20_clean.png (156 Ko)
+        image ou document : ignoré
+      - XY_normB_r20_wo_cont.png (157 Ko)
+        image ou document : ignoré
+
+## Graphene\Zenodo_21321257  (2 fichiers, 11 Mo)
+  - ACS Omega dataset.zip (11 Mo)
+    contenu du zip : 37 fichiers
+    [.] 37 fichiers, extensions ['.png', '.txt'], 11 Mo
+      - The place of Raman mapping - optical image.png (444 Ko)
+        image ou document : ignoré
+      - 1V1mA_3246cm-1_spectra_map.png (242 Ko)
+        image ou document : ignoré
+      - Figure 1. Raman measuement.png (1 Mo)
+        image ou document : ignoré
+      - Figure 2. Measurement of 3D.png (954 Ko)
+        image ou document : ignoré
+  - README.txt (3 Ko)
+      | Title of dataset: 
+      | Data for the manuscript "Fermi-Level Modulation in Graphene Sensors Revealed by Voltage-Dependent Raman Spectroscopy and 3D Waterfall Response Mapping"
+      | Name/institution/contact information: 
+      | 
+      | Dinara Sobola/IPM AV CR/sobola@ipm.cz
+      | Nikola Papež/UPT AV CR /papez@isi.cz
+      | Pavel Kaspar/FEKT Department of Physics VUT/kaspar@vut.cz
+      | Data collection date: from 1.12.2024 to to 30.06.2026
+      | ... (57 lignes au total)
+
+## Graphene oxyde\Mendeley_n4nts7hvvx_v1  (1 fichiers, 70 Ko)
+  - Raman spectra of Graphene oxide.zip (70 Ko)
+    contenu du zip : 5 fichiers
+    [Raman spectra of Graphene oxide] 5 fichiers, extensions ['.txt'], 161 Ko
+      - GO 2_04.txt (32 Ko)
+        | 701.643	1117.05
+        | 703.362	1121.71
+        | 705.081	1103.39
+        | 706.801	1161.93
+        | 708.518	1132.44
+        | 710.237	1108.86
+        | 711.954	1093.03
+        | 713.672	1134.66
+        | ... (1941 lignes au total)
+      - GO 4_02.txt (34 Ko)
+        | 501.798	437.11
+        | 503.557	468.008
+        | 505.315	451.892
+        | 507.073	455.373
+        | 508.83	415.934
+        | 510.587	444.914
+        | 512.344	444.678
+        | 514.1	469.854
+        | ... (2055 lignes au total)
+      - GO 5_02.txt (32 Ko)
+        | 701.643	447.972
+        | 703.362	422.561
+        | 705.081	435.597
+        | 706.801	414.155
+        | 708.518	425.382
+        | 710.237	428.988
+        | 711.954	428.791
+        | 713.672	419.04
+        | ... (1941 lignes au total)
+      - GO 2_5_02.txt (32 Ko)
+        | 701.643	647.925
+        | 703.362	633.841
+        | 705.081	642.842
+        | 706.801	617.397
+        | 708.518	655.318
+        | 710.237	614.755
+        | 711.954	685.3
+        | 713.672	644.825
+        | ... (1941 lignes au total)
+
+## Graphene oxyde\Mendeley_n4nts7hvvx_v2  (1 fichiers, 69 Ko)
+  - n4nts7hvvx-2.zip (69 Ko)
+    contenu du zip : 5 fichiers
+    [.] 5 fichiers, extensions ['.txt'], 161 Ko
+      - GO 5_02.txt (32 Ko)
+        | 701.643	447.972
+        | 703.362	422.561
+        | 705.081	435.597
+        | 706.801	414.155
+        | 708.518	425.382
+        | 710.237	428.988
+        | 711.954	428.791
+        | 713.672	419.04
+        | ... (1941 lignes au total)
+      - GO 4_02.txt (34 Ko)
+        | 501.798	437.11
+        | 503.557	468.008
+        | 505.315	451.892
+        | 507.073	455.373
+        | 508.83	415.934
+        | 510.587	444.914
+        | 512.344	444.678
+        | 514.1	469.854
+        | ... (2055 lignes au total)
+      - GO 2_04.txt (32 Ko)
+        | 701.643	1117.05
+        | 703.362	1121.71
+        | 705.081	1103.39
+        | 706.801	1161.93
+        | 708.518	1132.44
+        | 710.237	1108.86
+        | 711.954	1093.03
+        | 713.672	1134.66
+        | ... (1941 lignes au total)
+      - GO 3_03.txt (32 Ko)
+        | 701.643	234.56
+        | 703.362	245.853
+        | 705.081	255.218
+        | 706.801	247.342
+        | 708.518	233.769
+        | 710.237	266.202
+        | 711.954	246.938
+        | 713.672	244.919
+        | ... (1941 lignes au total)
+
+## Graphite\RRUFF  (1 fichiers, 63 Ko)
+  - Graphite__R120025__Broad_Scan__532__0__unoriented__Raman_Data_Raw__e6382a5fe4d16a4052233b43f33e.txt (63 Ko)
+      | ##NAMES=Graphite
+      | ##RRUFFID=R120025
+      | ##IDEAL CHEMISTRY=C
+      | ##LOCALITY=Saint-Sauveur Graphite occurrence, Saint-Sauveur, Les Pays-d'en-Haut RCM, Laurentides, Québec, Canada
+      | ##OWNER=RRUFF
+      | ##SOURCE=Donald Doell
+      | ##DESCRIPTION=Semi-metallic, dark gray flakes
+      | ##STATUS=The identification of this mineral is not yet confirmed
+      | ... premières lignes de données :
+      | 1.036855e+002, 3.653046e+001
+      | 1.056140e+002, 3.701081e+001
+      | 1.075425e+002, 3.720853e+001
+      | ... (2165 lignes au total)
+
+## HbN\Zenodo_7799200  (1 fichiers, 104 Mo)
+  - data (1).zip (104 Mo)
+    contenu du zip : 83 fichiers
+    [data/figure_1] 2 fichiers, extensions ['.cdr', '.txt'], 23 Mo
+      - Figure_1.cdr (23 Mo)
+        image ou document : ignoré
+      - Readme.txt (437 o)
+        | a):
+        | The oven is designed in Blender (blender file) and the exported png file is used as the basis. Lables and text are made in CorelDraw.
+        | b) and c):
+        | designed in CorelDraw
+        | d) to h):
+        | optical photos taken with a smartphone. Scale bars are estimated from known size of the crucible
+        | i)
+        | optical microscope image. Size estimated from image with scale. 1 line indicates 1mm (large line = 5mm)
+        | ... (11 lignes au total)
+    [data/figure_1/a] 1 fichiers, extensions ['.png'], 1 Mo
+      - hBN_oven_blender.png (1 Mo)
+        image ou document : ignoré
+    [data/figure_1/d] 1 fichiers, extensions ['.jpg'], 2 Mo
+      - batch21_crucible.jpg (2 Mo)
+        image ou document : ignoré
+    [data/figure_1/f] 1 fichiers, extensions ['.jpg'], 1 Mo
+      - 20210713_144350.jpg (1 Mo)
+        image ou document : ignoré
+    [data/figure_1/g] 1 fichiers, extensions ['.jpg'], 3 Mo
+      - Unbenanntes Bild_3.jpg (3 Mo)
+        image ou document : ignoré
+    [data/figure_1/h] 1 fichiers, extensions ['.jpg'], 3 Mo
+      - Unbenanntes Bild.jpg (3 Mo)
+        image ou document : ignoré
+    [data/figure_1/i] 2 fichiers, extensions ['.jpeg', '.jpg'], 3 Mo
+      - crystal.jpg (3 Mo)
+        image ou document : ignoré
+      - scale.jpeg (68 Ko)
+        image ou document : ignoré
+    [data/figure_2] 3 fichiers, extensions ['.cdr', '.pdf', '.txt'], 9 Mo
+      - Figure_2.cdr (5 Mo)
+        image ou document : ignoré
+      - Figure_2.pdf (4 Mo)
+        image ou document : ignoré
+      - ReadMe.txt (427 o)
+        | a) optical microscope image - scale bar is taken from the scale generated by the microscope - see original image in folder.
+        | b) optical image of the flake investigated in c). Optical microscope image taken with a Witec Raman setup
+        | c) Single spectrum and spatially resolved map of an exfoliated flake from growth batch 23.
+        | d) Histograms from three batches showing data of exfoliated flakes and bulk crystals (batch 21, 23, 34)
+        | ... (4 lignes au total)
+    [data/figure_2/a] 1 fichiers, extensions ['.png'], 4 Mo
+      - flake_on_tape.png (4 Mo)
+        image ou document : ignoré
+    [data/figure_2/b] 1 fichiers, extensions ['.jpg'], 3 Mo
+      - exfoliated_flake.jpg (3 Mo)
+        image ou document : ignoré
+    [data/figure_2/c] 6 fichiers, extensions ['.ipynb', '.mat', '.pdf', '.png', '.txt'], 117 Mo
+      - batch23_afterEtching_080.txt (42 Ko)
+        | X-Axis;Spectrum--080--Spec.Data 1
+        |  1.20483E+03; 2.56920E+03
+        |  1.20603E+03; 2.56660E+03
+        |  1.20722E+03; 2.56620E+03
+        |  1.20842E+03; 2.56930E+03
+        |  1.20961E+03; 2.57060E+03
+        |  1.21080E+03; 2.56730E+03
+        |  1.21200E+03; 2.56920E+03
+        | ... (1602 lignes au total)
+      - E_2g_peak.pdf (10 Ko)
+        image ou document : ignoré
+      - Figure_2.ipynb (4 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "markdown",
+        |    "metadata": {},
+        |    "source": [
+        |     "# Figure 2 data analysis\n",
+        |     "## Data:\n",
+        | ... (142 lignes au total)
+      - ReadMe.txt (390 o)
+        | The spatially resolved map shown in the inset of figure c was analyzed and fitted using a home-built Raman analysis and fitting tool specialized for graphene, also usable for hBN. 
+        | 
+        | The tool reads in a .mat file which is exported from the witec file. The data is then fitted by a sum of a lorentzian and a constant or linear background. The maps are then directly extracted from the
+        | ... (3 lignes au total)
+    [data/figure_2/d] 3 fichiers, extensions ['.ipynb', '.pdf', '.pickle'], 2 Mo
+      - Figure_2_histo.ipynb (6 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 1,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (206 lignes au total)
+      - hBN_statistics.pickle (2 Mo)
+        binaire, 64 premiers octets : b'\x80\x05\x95\xb5\x90\x01\x00\x00\x00\x00\x00}\x94(\x8c\x18batch21_etched_crystal_1\x94}\x94(\x8c\x07Gamma_D\x94\x8c\x12numpy.co'
+      - histo_Fig2.pdf (14 Ko)
+        image ou document : ignoré
+    [data/figure_3] 1 fichiers, extensions ['.cdr'], 6 Mo
+      - Figure_3.cdr (6 Mo)
+        image ou document : ignoré
+    [data/figure_3/a] 2 fichiers, extensions ['.png', '.svg'], 198 Ko
+      - Scan Piezo--032--Spec.Data 1 (CRR).mat_2D-peak FWHM.png (87 Ko)
+        image ou document : ignoré
+      - Scan Piezo--032--Spec.Data 1 (CRR).mat_2D-peak FWHM.svg (112 Ko)
+        | <?xml version="1.0" encoding="utf-8" standalone="no"?>
+        | <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+        |   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+        | <!-- Created with matplotlib (https://matplotlib.org/) -->
+        | <svg height="345.6pt" version="1.1" viewBox="0 0 460.8 345.6" width="460.8pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        |  <defs>
+        |   <style type="text/css">
+        | *{stroke-linecap:butt;stroke-linejoin:round;}
+        | ... (822 lignes au total)
+    [data/figure_3/b] 6 fichiers, extensions ['.ipynb', '.npy', '.pdf', '.pickle', '.py'], 2 Mo
+      - colormap.py (872 o)
+        |  
+        | 
+        | import matplotlib.pyplot as plt
+        | 
+        | import numpy as np
+        | 
+        | import pyqtgraph as pg
+        | 
+        | ... (39 lignes au total)
+      - colormap_2Dwidth.npy (470 o)
+        npy illisible : Object arrays cannot be loaded when allow_pickle=False
+      - colormap_Aachen_hBN.pickle (6 Ko)
+        binaire, 64 premiers octets : b'\x80\x05\x95k\x19\x00\x00\x00\x00\x00\x00\x8c\x11matplotlib.colors\x94\x8c\x0eListedColormap\x94\x93\x94)\x81\x94}\x94(\x8c\nmonoch'
+      - Figure_3_b.ipynb (5 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 1,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (176 lignes au total)
+    [data/figure_3/c] 1 fichiers, extensions ['.jpg'], 2 Mo
+      - TO01_1190001.jpg (2 Mo)
+        image ou document : ignoré
+    [data/figure_3/d] 6 fichiers, extensions ['.ipynb', '.pdf', '.txt'], 8 Mo
+      - Figure_3_d.ipynb (4 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "attachments": {},
+        |    "cell_type": "markdown",
+        |    "metadata": {},
+        |    "source": [
+        |     "\n",
+        | ... (144 lignes au total)
+      - resistivity_conductivity.pdf (30 Ko)
+        image ou document : ignoré
+      - RWTH_hBN_8_2_2T_1_x copy.txt (1 Mo)
+        | X-data: AG Stampfer - VTI - Yoko1 - Voltage	V
+        | Y-data: SR830-1 - Value_Real	V
+        | Parameter #1 (next row contains parameters values):	Lakeshore - Temperature A
+        | 5.7927	10.281	15.188	20.069	24.999	30.003	35.009	40.018	44.977	50.015	55.019	59.992	64.973	69.981	75.012	80.066	85.062	89.985	94.88	100.19	105.185	110.169	115.156	120.14	125.124	130.112	135.096	140.08
+        | First row is x-data, the following rows are y-data
+        | -60.0	-59.94	-59.88	-59.82	-59.76	-59.7	-59.64	-59.58	-59.52	-59.46	-59.4	-59.34	-59.28	-59.22	-59.16	-59.1	-59.04	-58.98	-58.92	-58.86	-58.8	-58.74	-58.68	-58.62	-58.56	-58.5	-58.44	-58.38	-58.32	-58
+        | 0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253202	0.00253202	0.00253202	0.00253202	0.00253297	0.00253297	0.00253297	0.00253297	0.
+        | 0.00253107	0.00253107	0.00253107	0.00253107	0.00253202	0.00253202	0.00253202	0.00253202	0.00253202	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253393	0.
+        | ... (67 lignes au total)
+      - RWTH_hBN_8_2_2T_1_x.txt (1 Mo)
+        | X-data: AG Stampfer - VTI - Yoko1 - Voltage	V
+        | Y-data: SR830-1 - Value_Real	V
+        | Parameter #1 (next row contains parameters values):	Lakeshore - Temperature A
+        | 5.7927	10.281	15.188	20.069	24.999	30.003	35.009	40.018	44.977	50.015	55.019	59.992	64.973	69.981	75.012	80.066	85.062	89.985	94.88	100.19	105.185	110.169	115.156	120.14	125.124	130.112	135.096	140.08
+        | First row is x-data, the following rows are y-data
+        | -60.0	-59.94	-59.88	-59.82	-59.76	-59.7	-59.64	-59.58	-59.52	-59.46	-59.4	-59.34	-59.28	-59.22	-59.16	-59.1	-59.04	-58.98	-58.92	-58.86	-58.8	-58.74	-58.68	-58.62	-58.56	-58.5	-58.44	-58.38	-58.32	-58
+        | 0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253107	0.00253202	0.00253202	0.00253202	0.00253202	0.00253297	0.00253297	0.00253297	0.00253297	0.
+        | 0.00253107	0.00253107	0.00253107	0.00253107	0.00253202	0.00253202	0.00253202	0.00253202	0.00253202	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253297	0.00253393	0.
+        | ... (67 lignes au total)
+    [data/figure_3/e] 5 fichiers, extensions ['.ipynb', '.jpg', '.pdf', '.txt'], 4 Mo
+      - Figure_3_e.ipynb (5 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "markdown",
+        |    "metadata": {},
+        |    "source": [
+        |     "# Figure 3 data analysis\n",
+        |     "## Data:\n",
+        | ... (159 lignes au total)
+      - mag_foc.pdf (85 Ko)
+        image ou document : ignoré
+      - mag_foc_RWTH_8_2T.txt (437 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):magnetic field
+        | -0.4	-0.398	-0.396	-0.394	-0.392	-0.39	-0.388	-0.386	-0.384	-0.382	-0.38	-0.378	-0.376	-0.374	-0.372	-0.37	-0.368	-0.366	-0.364	-0.36200000000000004	-0.36000000000000004	-0.35800000000000004	-0.356000
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.2	-38.4	-37.6	-36.8	-36.0	-35.2	-34.4	-33.6	-32.8	-32.0	-31.2	-30.4	-29.6	-28.799999999999997	-28.0	-27.2	-26.4	-25.6	-24.799999999999997	-24.0	-23.2	-22.4	-21.599999999999998	-20.7999999999
+        | 0.00264169	0.00264169	0.00264169	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.00263979	0.
+        | 0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.00264551	0.0026436	0.0026436	0.0026436	0.0026436	0.0026436	0.0026436	0.0026436	0.0026436	0.0026436	
+        | ... (108 lignes au total)
+      - mag_foc_RWTH_8_4T.txt (922 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):magnetic field
+        | -0.4	-0.398	-0.396	-0.394	-0.392	-0.39	-0.388	-0.386	-0.384	-0.382	-0.38	-0.378	-0.376	-0.374	-0.372	-0.37	-0.368	-0.366	-0.364	-0.36200000000000004	-0.36000000000000004	-0.35800000000000004	-0.356000
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.2	-38.4	-37.6	-36.8	-36.0	-35.2	-34.4	-33.6	-32.8	-32.0	-31.2	-30.4	-29.6	-28.799999999999997	-28.0	-27.2	-26.4	-25.6	-24.799999999999997	-24.0	-23.2	-22.4	-21.599999999999998	-20.7999999999
+        | -4.6990633407489205e-07	-5.72083193323922e-08	-1.5419603494586777e-07	2.1843239029975082e-07	3.060787817694959e-08	1.0414997391986465e-07	-1.210457925668131e-08	3.121729298451574e-08	-1.62249480692448
+        | 2.5060819917227906e-07	9.061215708080938e-08	3.491217063479066e-07	-3.00555168948557e-07	-1.547904194651898e-07	4.2543775949335355e-07	4.2729856350432066e-07	3.489372321956861e-07	1.1777777329179354e-
+        | ... (108 lignes au total)
+    [data/figure_3/f] 5 fichiers, extensions ['.ipynb', '.pdf', '.txt'], 13 Mo
+      - Figure_3_f.ipynb (7 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 1,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (218 lignes au total)
+      - mobility_temp.pdf (202 Ko)
+        image ou document : ignoré
+      - RWTH_hBN_8_1_2T_1_x.txt (3 Mo)
+        | X-data: AG Stampfer - VTI - Yoko1 - Voltage	V
+        | Y-data: SR830-1 - Value_Real	V
+        | Parameter #1 (next row contains parameters values):	Lakeshore - Setpoint 1
+        | 5.0	10.0	15.0	20.0	25.0	30.0	35.0	40.0	45.0	50.0	55.0	60.0	65.0	70.0	75.0	80.0	85.0	90.0	95.0	100.0	105.0	110.0	115.0	120.0	125.0	130.0	135.0	140.0	145.0	150.0	155.0	160.0	165.0	170.0	175.0	180.0	185.
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.98	-39.96	-39.94	-39.92	-39.9	-39.88	-39.86	-39.84	-39.82	-39.8	-39.78	-39.76	-39.74	-39.72	-39.7	-39.68	-39.66	-39.64	-39.62	-39.6	-39.58	-39.56	-39.54	-39.52	-39.5	-39.48	-39.46	-39.44	-39
+        | 0.00255109	0.00255109	0.00255109	0.00255109	0.00255109	0.00255109	0.00255109	0.00255109	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.
+        | 0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.00255205	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.002553	0.00
+        | ... (67 lignes au total)
+      - RWTH_hBN_8_1_probe_1_x.txt (5 Mo)
+        | X-data: AG Stampfer - VTI - Yoko1 - Voltage	V
+        | Y-data: MFLI1 - Demod1X	V
+        | Parameter #1 (next row contains parameters values):	Lakeshore - Setpoint 1
+        | 5.0	10.0	15.0	20.0	25.0	30.0	35.0	40.0	45.0	50.0	55.0	60.0	65.0	70.0	75.0	80.0	85.0	90.0	95.0	100.0	105.0	110.0	115.0	120.0	125.0	130.0	135.0	140.0	145.0	150.0	155.0	160.0	165.0	170.0	175.0	180.0	185.
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.98	-39.96	-39.94	-39.92	-39.9	-39.88	-39.86	-39.84	-39.82	-39.8	-39.78	-39.76	-39.74	-39.72	-39.7	-39.68	-39.66	-39.64	-39.62	-39.6	-39.58	-39.56	-39.54	-39.52	-39.5	-39.48	-39.46	-39.44	-39
+        | 1.8337069437357567e-05	1.8256500048053182e-05	1.8215544468336262e-05	1.8271020411132662e-05	1.84675998488523e-05	1.853416347230737e-05	1.827284065147415e-05	1.820481802164132e-05	1.8343457979886223e-0
+        | 1.8121667877519075e-05	1.831842604890735e-05	1.8295484287759807e-05	1.836024554424025e-05	1.845258285245343e-05	1.8267641819640752e-05	1.8184732902590434e-05	1.8233310450128644e-05	1.8281223550273772e
+        | ... (67 lignes au total)
+    [data/figure_4] 7 fichiers, extensions ['.cdr', '.ipynb', '.pdf'], 3 Mo
+      - Figure_4.cdr (2 Mo)
+        image ou document : ignoré
+      - Figure_4_a.ipynb (13 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 8,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (388 lignes au total)
+      - Figure_4_b.ipynb (19 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 16,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (455 lignes au total)
+      - Figure_4_c.ipynb (764 Ko)
+        | {
+        |  "cells": [
+        |   {
+        |    "cell_type": "code",
+        |    "execution_count": 1,
+        |    "metadata": {},
+        |    "outputs": [],
+        |    "source": [
+        | ... (629 lignes au total)
+    [data/figure_4/Raman_data] 16 fichiers, extensions ['.npy'], 2 Mo
+      - KSU_B10_1_1_HB_1.npy (76 Ko)
+        npy : shape=(27, 10, 36) dtype=float64
+        premières valeurs : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      - KSU_B11_1_1_HB_1.npy (101 Ko)
+        npy : shape=(27, 60, 8) dtype=float64
+        premières valeurs : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      - KSU_B11_2_1_HB_1.npy (108 Ko)
+        npy : shape=(27, 8, 64) dtype=float64
+        premières valeurs : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      - KSU_B11_3_1_HB_1.npy (34 Ko)
+        npy : shape=(27, 6, 27) dtype=float64
+        premières valeurs : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    [data/figure_4/transport_data] 11 fichiers, extensions ['.txt'], 942 Ko
+      - KSU_B10_1_1_2T.txt (51 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):temperature
+        | 300.0
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.95999908	-39.91999817	-39.88000107	-39.84000015	-39.79999924	-39.75999832	-39.72000122	-39.68000031	-39.63999939	-39.59999847	-39.56000137	-39.52000046	-39.47999954	-39.43999863	-39.40000153
+        | 0.07351730019	0.07351730019	0.07351350039	0.0735097006	0.0735097006	0.0735097006	0.0735097006	0.0735097006	0.0735059008	0.0734943971	0.07348679751	0.07347539812	0.07347150147	0.07346770167	0.073463901
+        | ... (8 lignes au total)
+      - KSU_B10_1_1_4T.txt (55 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):temperature
+        | 300.0
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.95999908	-39.91999817	-39.88000107	-39.84000015	-39.79999924	-39.75999832	-39.72000122	-39.68000031	-39.63999939	-39.59999847	-39.56000137	-39.52000046	-39.47999954	-39.43999863	-39.40000153
+        | 3.436590077e-06	3.434269956e-06	3.434729933e-06	3.433799975e-06	3.433799975e-06	3.443110018e-06	3.447310064e-06	3.445439916e-06	3.439389957e-06	3.434269956e-06	3.434269956e-06	3.435199915e-06	3.436130
+        | ... (8 lignes au total)
+      - KSU_B11_1_1_4T.txt (81 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):temperature
+        | 299.7959899902344
+        | First row is x-data, the following rows are y-data
+        | -40.0	-39.959999084472656	-39.91999816894531	-39.880001068115234	-39.84000015258789	-39.79999923706055	-39.7599983215332	-39.720001220703125	-39.68000030517578	-39.63999938964844	-39.599998474121094	-
+        | 9.59267981670564e-06	9.596409654477611e-06	9.585230145603418e-06	9.603860235074535e-06	9.637379662308376e-06	9.629929991206154e-06	9.618759577278979e-06	9.615029739507008e-06	9.633659828978125e-06	9.6
+        | ... (8 lignes au total)
+      - KSU_hBN_1_3_2T.txt (36 Ko)
+        | X-data: gate	V
+        | Y-data: Source-drain	V
+        | Parameter #1 (next row contains parameters values):temperature
+        | 300.0
+        | First row is x-data, the following rows are y-data
+        | -60.0	-59.9	-59.8	-59.699999999999996	-59.599999999999994	-59.49999999999999	-59.39999999999999	-59.29999999999999	-59.19999999999999	-59.09999999999999	-58.999999999999986	-58.899999999999984	-58.799
+        | 0.00029731	0.00029731	0.000297548	0.000297787	0.00029731	0.000297548	0.000298025	0.000298264	0.000298025	0.000298025	0.000298264	0.000298264	0.000298025	0.000298264	0.000298264	0.000298264	0.000298264
+        | ... (8 lignes au total)
+
+## MoO3\RRUFF  (1 fichiers, 55 Ko)
+  - Molybdite__R100217__Broad_Scan__532__0__unoriented__Raman_Data_Raw__233eb725c0c8a799bb64fa846f2b.txt (55 Ko)
+      | ##NAMES=Molybdite
+      | ##RRUFFID=R100217
+      | ##IDEAL CHEMISTRY=MoO_3_
+      | ##LOCALITY=Mining concentrate
+      | ##OWNER=RRUFF
+      | ##SOURCE=Mike Carducci, Climax Molybdenum Technology Center
+      | ##DESCRIPTION=Gray unconsolidated powder
+      | ##STATUS=The identification of this mineral has been confirmed by X-ray diffraction
+      | ... premières lignes de données :
+      | 139.3174, 43.24091
+      | 141.2459, 60.49273
+      | 143.1743, 65.10799
+      | ... (2800 lignes au total)
+
+## MoS2\RRUFF  (2 fichiers, 134 Ko)
+  - Molybdenite__R050209__Broad_Scan__532__0__unoriented__Raman_Data_Raw__5b45bceb850119d6b4c885af8369.txt (67 Ko)
+      | ##NAMES=Molybdenite
+      | ##RRUFFID=R050209
+      | ##IDEAL CHEMISTRY=MoS_2_
+      | ##LOCALITY=Boss Mountain mine, Hendrix Lake, British Columbia, Canada
+      | ##OWNER=RRUFF
+      | ##SOURCE=Lloyd Twaites
+      | ##DESCRIPTION=Foiliated gray colored, represents the 2H polytype
+      | ##STATUS=The identification of this mineral has been confirmed by X-ray diffraction and chemical analysis
+      | ... premières lignes de données :
+      | 86.70190, 6.972908
+      | 88.63037, 6.895595
+      | 90.55884, 7.219402
+      | ... (3414 lignes au total)
+  - Molybdenite__R060124__Broad_Scan__532__0__unoriented__Raman_Data_Raw__a2302df0b3e8675a06078d41236f.txt (67 Ko)
+      | ##NAMES=Molybdenite
+      | ##RRUFFID=R060124
+      | ##IDEAL CHEMISTRY=MoS_2_
+      | ##LOCALITY=Crown Point mine, near Chelan, Washington, USA
+      | ##OWNER=RRUFF
+      | ##SOURCE=University of Arizona Mineral Museum
+      | ##DESCRIPTION=Steel gray distorted hexagonal tablet on quartz
+      | ##STATUS=The identification of this mineral is confirmed by single-crystal X-ray diffraction and chemical analysis
+      | ... premières lignes de données :
+      | 85.98978, 74.42461
+      | 87.91824, 57.94548
+      | 89.84671, 42.95483
+      | ... (3414 lignes au total)
+
+## MoS2\UW_NIEKNS  (1 fichiers, 9 Mo)
+  - Data_Presented_in_Figures.zip (9 Mo)
+    contenu du zip : 20 fichiers
+    [Fig.1] 5 fichiers, extensions ['.gwy', '.txt'], 16 Mo
+      - only Gwyddion_files.txt (0 o)
+        | ... (1 lignes au total)
+      - uw1514.004 800nm 512px.gwy (4 Mo)
+        binaire, 64 premiers octets : b'GWYPGwyContainer\x00\xf8D@\x00/0/base/range-type\x00i\x00\x00\x00\x00/0/data\x00oGwyDataFie'
+      - uw1870.001 800nm 512px.gwy (4 Mo)
+        binaire, 64 premiers octets : b'GWYPGwyContainer\x00\x1bD@\x00/0/base/max\x00d\x7f9u\xd7\xad4->/0/base/min\x00d\x00\x00\x00\x00\x00\x00\x00\x00/'
+      - uw1876.004 800nm 512px.gwy (4 Mo)
+        binaire, 64 premiers octets : b'GWYPGwyContainer\x00\x0fD@\x00/0/base/range-type\x00i\x02\x00\x00\x00/0/data\x00oGwyDataFie'
+    [Fig.2] 2 fichiers, extensions ['.txt'], 89 Ko
+      - PL.txt (41 Ko)
+        | Energy	PL intensity	PL intensity	PL intensity	PL intensity	PL intensity
+        | (meV)	counts	counts	counts	counts	counts					
+        | X-AXIS	UW1514_f9	UW1870_f10	UW1870_f10	UW1930_f3	exfoliated_s3
+        | 1747.71782	57	-17	-17	-6	9.07692E-5
+        | 1747.52075	55	-10	-10	-12	7.53846E-5
+        | 1747.32619	19	-10	-10	-11	8.05128E-5
+        | 1747.12921	144	1	1	-3	6.71795E-5
+        | 1746.93227	58	10	10	2	7.17949E-5
+        | ... (1027 lignes au total)
+      - Raman.txt (48 Ko)
+        | Raman shift	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity
+        | (cm^(-1))	counts	counts	counts	counts	counts
+        | X-AXIS	UW1514_f12a	UW1870_f1_x100	UW1876_f6b	UW1930_f1_x100	Exfoliated_MoSe2
+        | 1136.76	3484.6	8666.22	7999.92	10529.3	1319.68
+        | 1135.6	3687.29	8991.82	8079.7	10753.5	1367.12
+        | 1134.45	3768.47	9125.82	8110.4	11124.3	1397.02
+        | 1133.29	3692.26	9216.65	8317.83	11212.6	1366.56
+        | 1132.13	3687.21	9201.85	8303.22	11287.9	1405.08
+        | ... (1014 lignes au total)
+    [Fig.3] 2 fichiers, extensions ['.txt'], 375 Ko
+      - PL_spectra.txt (327 Ko)
+        | Energy	PL intensity	PL intensity	PL intensity	PL intensity	PL intensity
+        | meV	counts	counts	counts	counts	counts
+        | --	d008 f2h - 203nm	d008 f2n - 132.7nm	d008 f2ss - 491nm	d014 f7b - 11.5nm	d019 f12b - 298nm
+        | 3098.73819	-8519.48049	-19522.95026	-4124.93352	-3272.10119	-4046.60337
+        | 3097.94047	-8509.41256	-19497.93716	-4125.71482	-3272.282	-4042.71643
+        | 3097.13543	-8499.92983	-19471.64062	-4124.63396	-3269.85983	-4037.74532
+        | 3096.33853	-8491.10523	-19445.27418	-4121.07173	-3266.17473	-4031.976
+        | 3095.54205	-8480.89223	-19419.12085	-4117.25272	-3262.74165	-4028.23046
+        | ... (5328 lignes au total)
+      - Raman_spectra.txt (48 Ko)
+        | Raman shift	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity	Raman scattering intensity
+        | cm^{-1}	counts	counts	counts	counts	counts
+        | --	f2b - 11nm	f2i - 23nm	f2n - 132.7nm	f7c - 16nm	f8c - 54.6nm
+        | 
+        | 1136.76	7935.23	3745.51	6149.8	7400.46	1735.83
+        | 1135.6	8254.36	3825.3	6509.91	7385.37	1794.05
+        | 1134.45	8136.27	3889.2	6515.05	7530.47	1815.25
+        | 1133.29	8326.45	3897.03	6459.85	7653.96	1909.72
+        | ... (1015 lignes au total)
+    [Fig.4] 2 fichiers, extensions ['.txt'], 152 Ko
+      - Reflectivity_spectra-calculations.txt (23 Ko)
+        | Wavelength	Refl (flake) / Refl(subs.)	Refl (flake) / Refl(subs.)
+        | nm	--	--	
+        | --	13.5nm	491nm
+        | 400	1.88092	1.86951
+        | 400.5	1.88756	1.91195
+        | 401	1.89426	1.95297
+        | 401.5	1.901	1.99259
+        | 402	1.90779	2.03089
+        | ... (1104 lignes au total)
+      - Reflectivity_spectra-measurement.txt (128 Ko)
+        | Wavelength	Refl (flake) / Refl(subs.)	Refl (flake) / Refl(subs.)
+        | nm	--	--	
+        | --	f1 - 13.5	f2s - 491
+        | 400	2.20833	2.125
+        | 400.103	2.03764	2.08052
+        | 400.207	1.76967	2.01505
+        | 400.31	1.78652	2.05056
+        | 400.413	1.97177	2.08602
+        | ... (5328 lignes au total)
+    [Fig.5] 3 fichiers, extensions ['.txt'], 11 Ko
+      - additional_PL_data_points_integrated_intensity_vs_hBN_thickness.txt (1 Ko)
+        | measurement_file	flake_name	h_BN_thickness	PL_intensity
+        | --	--	nm	arb.u.
+        | 
+        | d007 f1	13.5	2.1243
+        | d007 f1 SiO2	0	0.00539
+        | d008 f2a	6	2.29581
+        | d008 f2b	11	2.54
+        | d008 f2c	12.5	2.54157
+        | ... (68 lignes au total)
+      - calculated_enhancement.txt (8 Ko)
+        | h-BN_thickness	PL_signal	Raman_signal
+        | nm	arb.u.	arb.u.
+        | 
+        | 0	2.36601	3.47247
+        | 2	2.49359	3.5175
+        | 4	2.58036	3.46752
+        | 6	2.62134	3.32754
+        | 8	2.6148	3.11144
+        | ... (403 lignes au total)
+      - PL_and_Raman_data_points_integrated_intensity_vs_hBN_thickness.txt (1 Ko)
+        | flake_name	hBN_thickness	PL_intensity	Raman_intensity
+        | --	nm	arb.u.	arb.u.
+        | 
+        | f1 x50	13.5		2.66798
+        | f1 x100	13.5	2.24042	2.67514
+        | f1 SiO2 x50	--		--
+        | f1 SiO2 x100	--		--
+        | f2a	6		3.16627
+        | ... (56 lignes au total)
+    [Fig.6] 2 fichiers, extensions ['.txt'], 380 o
+      - Linewidth_vs_ML_coverage.txt (156 o)
+        | ML coverage	Linewidth	Linewidth
+        | %	meV	meV
+        | --	CX	X
+        | 27	9.74551	10.80668
+        | 60	13.01188	12.47169
+        | 53	13.9	16.95143
+        | 76	30.06	18.29
+        | exfoliated	7.90516	6.84562
+        | ... (8 lignes au total)
+      - PL_and_Raman_intensities_vs_ML_coverage.txt (224 o)
+        | ML coverage	% of exfoliated sample PL intensity	% of exfoliated sample Raman intensity
+        | %	%	arb.u.
+        | 
+        | 27.2	2.01117	4.7097
+        | 59.9	5.14264	9.29278
+        | 53.7	6.08962	11.73593
+        | 76.3	10.13883	20.91199
+        | --	--	--
+        | ... (9 lignes au total)
+    [Fig.7] 1 fichiers, extensions ['.txt'], 185 o
+      - ML_cov_PL_Raman.txt (185 o)
+        | ML_coverage	PL_intensity	Raman_intensity
+        | %	%_of_Ref	%_of_Ref
+        | 27.2	2.01117	4.7097
+        | 59.9	5.14264	9.29278
+        | 53.7	6.08962	11.73593
+        | 76.3	10.13883	20.91199
+        | --	--	--
+        | 37.5	15.42793	37.50584
+        | ... (8 lignes au total)
+    [Fig.8] 1 fichiers, extensions ['.txt'], 33 Ko
+      - representative PL spectra.txt (33 Ko)
+        | Energy	UW2156_f3a_11nm	UW1514_f2_19.5nm
+        | meV	PL intensity arb.u.	PL intensity arb.u.
+        | 
+        | 1747.16383	114.88045	114.88045
+        | 1746.96683	62.09754	62.09754
+        | 1746.77233	76.58697	76.58697
+        | 1746.57541	-53.81787	-53.81787
+        | 1746.37854	85.9016	85.9016
+        | ... (1027 lignes au total)
+    [Fig.9] 2 fichiers, extensions ['.gwy', '.txt'], 4 Mo
+      - Gwyddion_file.txt (0 o)
+        | ... (1 lignes au total)
+      - UW2156_02_0.8um.gwy (4 Mo)
+        binaire, 64 premiers octets : b'GWYPGwyContainer\x00F\xcf@\x00/0/data\x00oGwyDataField\x00\x85\x00 \x00xres\x00i\x00\x02\x00\x00yres\x00i\x00'
+
+## MoS2\Zenodo_15533400  (1 fichiers, 3 Mo)
+  - cross_modal_raman.zip (3 Mo)
+
+## MoS2\Zenodo_18391896  (11 fichiers, 24 Mo)
+  - MoS2_1744_a_1.txt (3 Mo)
+      | #X		#Y		#Wave		#Intensity
+      | -4.023484	-4.732000	1942.197266	98.597168
+      | -4.023484	-4.732000	1939.763672	87.995323
+      | -4.023484	-4.732000	1937.330078	111.287140
+      | -4.023484	-4.732000	1934.894531	99.599617
+      | -4.023484	-4.732000	1932.458984	90.037376
+      | -4.023484	-4.732000	1930.021484	105.895615
+      | -4.023484	-4.732000	1927.585938	91.043816
+      | ... premières lignes de données :
+      | -4.023484	-4.732000	1925.146484	96.309105
+      | -4.023484	-4.732000	1922.708984	105.803467
+      | -4.023484	-4.732000	1920.269531	103.657288
+      | ... (64706 lignes au total)
+  - MoS2_1744_b_1.txt (3 Mo)
+      | #X		#Y		#Wave		#Intensity
+      | -5.443537	-5.338667	1942.197266	85.874954
+      | -5.443537	-5.338667	1939.763672	78.453659
+      | -5.443537	-5.338667	1937.330078	82.670448
+      | -5.443537	-5.338667	1934.894531	89.003914
+      | -5.443537	-5.338667	1932.458984	88.978119
+      | -5.443537	-5.338667	1930.021484	82.598579
+      | -5.443537	-5.338667	1927.585938	83.633270
+      | ... premières lignes de données :
+      | -5.443537	-5.338667	1925.146484	84.667343
+      | -5.443537	-5.338667	1922.708984	96.281151
+      | -5.443537	-5.338667	1920.269531	89.906830
+      | ... (64706 lignes au total)
+  - MoS2_1744_b_2.txt (3 Mo)
+      | #X		#Y		#Wave		#Intensity
+      | -6.508577	-4.732000	1942.197266	92.236061
+      | -6.508577	-4.732000	1939.763672	93.296242
+      | -6.508577	-4.732000	1937.330078	98.568611
+      | -6.508577	-4.732000	1934.894531	97.480476
+      | -6.508577	-4.732000	1932.458984	103.807800
+      | -6.508577	-4.732000	1930.021484	96.365013
+      | -6.508577	-4.732000	1927.585938	93.161110
+      | ... premières lignes de données :
+      | -6.508577	-4.732000	1925.146484	91.017395
+      | -6.508577	-4.732000	1922.708984	98.397224
+      | -6.508577	-4.732000	1920.269531	92.022285
+      | ... (64706 lignes au total)
+  - MoS2_1744_c_1.txt (3 Mo)
+      | #X		#Y		#Wave		#Intensity
+      | -7.100266	-5.460000	1942.197266	61.490707
+      | -7.100266	-5.460000	1939.763672	60.430523
+      | -7.100266	-5.460000	1937.330078	59.353142
+      | -7.100266	-5.460000	1934.894531	65.693367
+      | -7.100266	-5.460000	1932.458984	61.437271
+      | -7.100266	-5.460000	1930.021484	73.067978
+      | -7.100266	-5.460000	1927.585938	64.577591
+      | ... premières lignes de données :
+      | -7.100266	-5.460000	1925.146484	64.558853
+      | -7.100266	-5.460000	1922.708984	64.540115
+      | -7.100266	-5.460000	1920.269531	65.579102
+      | ... (64706 lignes au total)
+  - MoS2_1744_c_2.txt (374 Ko)
+  - MoS2_1744_c_3.txt (3 Mo)
+  - MoS2_1744_c_test.txt (23 Ko)
+  - MoS2_1744_d_1.txt (3 Mo)
+  - MoS2_1748_a_1.txt (3 Mo)
+  - MoS2_1748_a_2.txt (3 Mo)
+  - MoS2_1748_b_1.txt (3 Mo)
+  (7 autres fichiers non détaillés)
+
+## MoS2\Zenodo_18658130  (1 fichiers, 16 Ko)
+  - Fig 2a_Raman_MoS2_MoS2@Au.xlsx (16 Ko)
+      feuille « Raman_MoS2_MoS2@Au » : 3 colonnes
+      | Raman shift (cm^-1) ; Exfoliated MoS2 ; MoS2@Au
+      | 200.501 ; 6.61064 ; -0.31614
+      | 203.353 ; 6.29513 ; 0.62503
+      | 206.203 ; 6.04275 ; 0.41184
+      | 209.053 ; 6.14288 ; -0.44567
+      | 211.901 ; 5.90694 ; -0.59085
+
+## MoS2\Zenodo_19035615  (2 fichiers, 35 Ko)
+  - Raman spectroscopy.zip (30 Ko)
+    contenu du zip : 4 fichiers
+    [Raman spectroscopy] 4 fichiers, extensions ['.txt'], 72 Ko
+      - 1E11_MoS2_100MeV.txt (18 Ko)
+        | 350.998	0.04708
+        | 351.08563	0.048
+        | 351.17326	0.04893
+        | 351.26089	0.04987
+        | 351.34852	0.05081
+        | 351.43615	0.05176
+        | 351.52378	0.05272
+        | 351.61141	0.05368
+        | ... (1000 lignes au total)
+      - 1E12_MoS2_100MeV.txt (17 Ko)
+        | 343.68531	0.00123
+        | 343.78686	0.00181
+        | 343.88842	0.0024
+        | 343.98998	0.003
+        | 344.09154	0.00359
+        | 344.1931	0.0042
+        | 344.29466	0.0048
+        | 344.39622	0.00541
+        | ... (934 lignes au total)
+      - 1E13_MoS2_100MeV.txt (18 Ko)
+        | 327.792	0.013
+        | 327.92118	0.01392
+        | 328.05036	0.01484
+        | 328.17955	0.01577
+        | 328.30873	0.01671
+        | 328.43791	0.01766
+        | 328.56709	0.01861
+        | 328.69628	0.01956
+        | ... (1000 lignes au total)
+      - Pristine.txt (18 Ko)
+        | 351.147	0.05856
+        | 352.354	0.05874
+        | 353.561	0.05895
+        | 354.7345	0.05916
+        | 354.768	0.05917
+        | 354.83415	0.05918
+        | 354.9338	0.0592
+        | 355.03345	0.05922
+        | ... (1000 lignes au total)
+  - readme.txt (5 Ko)
+      | ﻿-----Optical Microscopy------------------------------------------------------------------------------------
+      | Date: 08.04. 2025
+      | Metoda: Optical Image
+      | Responsible: M. Khan
+      | 
+      | For 2D materials such as TMD films, optical microscopes may be used as quick characterisation tools for film identification from substrate. A regular optical microscope with Olympus confocal laser at 
+      | 
+      | 1. MoS2_P_washed1 	pristine
+      | ... (89 lignes au total)
+
+## RRUFF_complet  (1 fichiers, 231 Mo)
+  - excellent_unoriented.zip (231 Mo)
+
+## WS2\RRUFF  (1 fichiers, 66 Ko)
+  - Tungstenite__R070616__Broad_Scan__532__0__unoriented__Raman_Data_Raw__a0fa482595aeb1281552b1a1bcf1.txt (66 Ko)
+      | ##NAMES=Tungstenite
+      | ##RRUFFID=R070616
+      | ##IDEAL CHEMISTRY=WS_2_
+      | ##LOCALITY=Emma mine, Little Cottonwood Canyon, Salt Lake County, Utah, USA
+      | ##OWNER=RRUFF
+      | ##SOURCE=James Shigley
+      | ##DESCRIPTION=Gray metallic massive, X-ray diffraction shows this to be the 3R polytype. Intimately associated with galena
+      | ##STATUS=The identification of this mineral has been confirmed by X-ray diffraction
+      | ... premières lignes de données :
+      | 119.0866, 651.4407
+      | 121.0151, 852.7363
+      | 122.9435, 1073.938
+      | ... (3365 lignes au total)
+
+## WS2\Zenodo_15310029  (1 fichiers, 243 Ko)
+  - WS2-isotope-data files_including SI.zip (243 Ko)
+    contenu du zip : 49 fichiers
+    [data files/Main manuscript/Fig_1] 7 fichiers, extensions ['.txt'], 257 Ko
+      - Fig_1a.txt (29 Ko)
+        | ��C m - 1 	 N S 	 c m - 1 	 3 4 S 	 c m - 1 	 3 2 S 
+        |  
+        |  2 0 0 . 9 6 9 9 	 3 1 3 4 . 9 2 3 8 3 	 2 0 2 . 7 6 9 9 	 4 9 8 5 . 6 0 5 4 7 	 2 0 0 . 9 6 9 9 	 3 5 0 0 . 3 3 9 1 1 
+        |  
+        |  2 0 2 . 2 9 7 6 8 	 3 1 3 5 . 0 5 8 8 4 	 2 0 4 . 0 9 7 6 8 	 4 9 8 5 . 4 0 4 7 9 	 2 0 2 . 2 9 7 6 8 	 3 4 9 8 . 0 8 6 4 3 
+        |  
+        |  2 0 3 . 6 2 5 2 3 	 3 1 2 9 . 9 3 7 7 4 	 2 0 5 . 4 2 5 2 3 	 4 9 9 4 . 4 8 0 9 6 	 2 0 3 . 6 2 5 2 3 	 3 4 8 6 . 4 4 9 7 1 
+        |  
+        | ... (233 lignes au total)
+      - Fig_1a_inset.txt (2 Ko)
+        | ��c m - 1 	 N S 	 3 4 S 	 3 2 S 
+        |  
+        |  3 8 5 . 8 8 6 8 7 	 0 . 4 5 0 8 7 	 0 . 3 3 6 4 7 	 0 . 2 4 5 9 7 
+        |  
+        |  3 8 7 . 1 8 1 9 5 	 0 . 4 3 9 0 7 	 0 . 3 3 3 8 8 	 0 . 2 4 0 3 7 
+        |  
+        |  3 8 8 . 4 7 6 8 	 0 . 3 9 3 1 1 	 0 . 3 2 0 5 1 	 0 . 2 4 2 1 2 
+        |  
+        | ... (38 lignes au total)
+      - Fig_1b.txt (19 Ko)
+        | ��c m - 1 	 3 2 S 
+        |  
+        |  3 1 . 0 7 5 6 2 	 
+        |  
+        |  3 1 . 9 9 1 7 4 	 
+        |  
+        |  3 2 . 9 0 7 7 2 	 
+        |  
+        | ... (546 lignes au total)
+      - Fig_1c.txt (104 Ko)
+        | ��E n e r g y   ( e V ) 	 N S 	 3 2 S 	 3 4 S 
+        |  
+        |  2 . 1 9 1 6 2 	 9 . 0 9 E - 0 5 	 3 . 8 9 E - 0 4 	 8 . 0 4 E - 0 4 
+        |  
+        |  2 . 1 9 1 2 9 	 7 . 3 0 E - 0 5 	 3 . 3 2 E - 0 4 	 6 . 8 2 E - 0 4 
+        |  
+        |  2 . 1 9 0 9 6 	 7 . 3 0 E - 0 5 	 3 . 6 3 E - 0 4 	 7 . 9 9 E - 0 4 
+        |  
+        | ... (1602 lignes au total)
+    [data files/Main manuscript/Fig_2] 4 fichiers, extensions ['.txt'], 94 Ko
+      - Fig_2a.txt (26 Ko)
+        | ��e V 	 s + 	 e V 	 s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 5 3 9 1 8 	 1 . 7 7 5 4 4 	 0 . 2 1 9 7 5 
+        |  
+        |  1 . 7 7 6 4 8 	 0 . 5 3 9 2 2 	 1 . 7 7 6 4 8 	 0 . 2 1 9 8 1 
+        |  
+        |  1 . 7 7 7 5 3 	 0 . 5 3 9 2 7 	 1 . 7 7 7 5 3 	 0 . 2 1 9 8 9 
+        |  
+        | ... (402 lignes au total)
+      - Fig_2b.txt (38 Ko)
+        | ��e V 	 s + 	 e V 	 s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 5 2 9 8 8 	 1 . 7 7 5 4 4 	 0 . 4 7 5 4 6 
+        |  
+        |  1 . 7 7 6 1 5 	 0 . 5 3 1 0 7 	 1 . 7 7 6 1 1 	 0 . 4 7 5 5 9 
+        |  
+        |  1 . 7 7 6 8 6 	 0 . 5 3 2 3 3 	 1 . 7 7 6 7 8 	 0 . 4 7 5 7 4 
+        |  
+        | ... (602 lignes au total)
+      - Fig_2c.txt (30 Ko)
+        | ��e V 	 s + 	 e V 	 s - 
+        |  
+        |  1 . 7 8 5 8 2 	 0 . 4 6 1 1 3 	 1 . 7 7 5 4 4 	 0 . 5 1 4 8 8 
+        |  
+        |  1 . 7 8 6 7 	 0 . 4 6 3 9 5 	 1 . 7 7 6 3 2 	 0 . 5 1 5 8 9 
+        |  
+        |  1 . 7 8 7 5 7 	 0 . 4 6 7 0 6 	 1 . 7 7 7 2 	 0 . 5 1 6 9 9 
+        |  
+        | ... (477 lignes au total)
+      - Fig_2d.txt (225 o)
+        | B(T)	NS		32S		34S
+        | 
+        | 0	29.26557	79.43351	77.69841
+        | 1	28.52327	79.73608	77.06389
+        | 3	28.66365	78.89864	78.3
+        | 5	28.1048	7	9.43864		77.59072
+        | 7	27.98		79.63611	77.82539
+        | 10	28.45077	80.235		77.48013
+        | ... (9 lignes au total)
+    [data files/Main manuscript/Fig_3] 4 fichiers, extensions ['.txt'], 902 o
+      - Fig_3a.txt (227 o)
+        | B(T)	NS		32S		34S
+        | 
+        | 0	4.24597		2.85884		6.91024
+        | 1	0.71541		3.80699		2.69619
+        | 3	4.65679		5.18245		5.51975
+        | 5	1.21909		3.47003		4.18611
+        | 7	-7.48512	-1.94463	1.86557
+        | 10	-19.12835	-0.01962	2.43593
+        | ... (9 lignes au total)
+      - Fig_3b.txt (233 o)
+        | B(T)	NS		32S		34S
+        | 
+        | 0	35.18806	3.3961		-0.8503
+        | 1	49.40704	18.73749	-2.91232
+        | 3	53.53976	43.60676	-0.34635
+        | 5	58.54428	43.55615	-11.68499
+        | 7	58.49118	36.14178	-12.61954
+        | 10	54.60591	44.85392	-15.02112
+        | ... (9 lignes au total)
+      - Fig_3c.txt (220 o)
+        | B(T)	NS		32S		34S
+        | 
+        | 0	32.20756	16.68209	30.0512
+        | 1	46.73858	19.37362	
+        | 3	51.57785	18.06665	33.79772
+        | 5	55.28472	14.90931	35.42569
+        | 7	56.85541	10.82501	28.18744
+        | 10	56.72344	10.17702	18.8087
+        | ... (9 lignes au total)
+      - Fig_3d.txt (222 o)
+        | B(T)	NS		32S		34S
+        | 
+        | 0	27.98526	11.55107	12.43848
+        | 1	41.43102	24.42554	
+        | 3	45.86227	21.59056	17.7155
+        | 5	48.85649	31.89173	21.09851
+        | 7	48.01274	32.05144	24.00224
+        | 10	48.03447	28.7186		24.47675
+        | ... (9 lignes au total)
+    [data files/Main manuscript/Fig_4] 6 fichiers, extensions ['.txt'], 2 Ko
+      - Fig_4a.txt (562 o)
+        | ��B   ( T ) 	 X 1 - / X 0 	 X 2 - / X 0 	 L X 1 / X 0 	 X 2 / X 1 
+        |  
+        |  0 	 2 . 6 4 7 6 9 	 2 . 5 4 1 4 5 	 6 . 5 2 3 3 3 	 0 . 9 5 9 8 8 
+        |  
+        |  1 	 2 . 5 2 5 2 3 	 2 . 4 5 8 8 1 	 6 . 6 4 3 3 3 	 0 . 9 7 3 7 
+        |  
+        |  3 	 2 . 4 5 2 2 1 	 2 . 3 7 8 4 4 	 7 . 0 8 6 4 6 	 0 . 9 6 9 9 2 
+        |  
+        | ... (9 lignes au total)
+      - Fig_4b.txt (534 o)
+        | ��B   ( T ) 	 X T / X 0 	 L X 1 / X 0 	 L X 2 / X 0 	 X T / X S 
+        |  
+        |  0 	 	 4 . 7 7 6 0 9 	 3 . 1 1 6 2 1 	 
+        |  
+        |  1 	 0 . 2 0 6 1 4 	 5 . 2 1 3 2 1 	 5 . 0 1 0 4 1 	 0 . 0 4 6 9 9 
+        |  
+        |  3 	 0 . 2 7 0 7 5 	 4 . 4 8 4 5 5 	 4 . 7 6 4 7 1 	 0 . 0 6 8 2 3 
+        |  
+        | ... (9 lignes au total)
+      - Fig_4c.txt (402 o)
+        | ��B   ( T ) 	 X T / X 0 	 L X 2 / X 0 	 X T / X S 
+        |  
+        |  0 	 0 . 6 7 9 1 1 	 3 . 7 5 3 8 5 	 0 . 2 5 6 3 2 
+        |  
+        |  1 	 0 . 5 0 0 1 7 	 	 
+        |  
+        |  3 	 0 . 6 2 1 5 1 	 5 . 0 2 3 1 1 	 0 . 2 5 6 2 5 
+        |  
+        | ... (9 lignes au total)
+      - Fig_4d.txt (96 o)
+        | B (T)	X0s-/X0s+
+        | 
+        | 0	0.93018
+        | 1	0.95753
+        | 3	0.88394
+        | 5	0.99924
+        | 7	1.24403
+        | 10	1.44916
+        | ... (9 lignes au total)
+    [data files/SI/Fig.S1] 3 fichiers, extensions ['.txt'], 6 Ko
+      - FigS1a.txt (2 Ko)
+        | ��0 	 
+        |  
+        |  7 . 7 9 E - 0 8 	 
+        |  
+        |  1 . 5 6 E - 0 7 	 
+        |  
+        |  2 . 3 4 E - 0 7 	 
+        |  
+        | ... (63 lignes au total)
+      - FigS1b.txt (2 Ko)
+        | ��0 	 9 . 4 4 E - 0 9 
+        |  
+        |  6 . 9 5 E - 0 8 	 9 . 4 4 E - 0 9 
+        |  
+        |  1 . 3 9 E - 0 7 	 9 . 4 5 E - 0 9 
+        |  
+        |  2 . 0 8 E - 0 7 	 9 . 4 3 E - 0 9 
+        |  
+        | ... (63 lignes au total)
+      - FigS1c.txt (2 Ko)
+        | ��0 . 0 0 E + 0 0 	 1 . 9 5 E - 0 8 
+        |  
+        |  9 . 7 7 E - 0 8 	 1 . 9 5 E - 0 8 
+        |  
+        |  1 . 9 5 E - 0 7 	 1 . 9 6 E - 0 8 
+        |  
+        |  2 . 9 3 E - 0 7 	 1 . 9 7 E - 0 8 
+        |  
+        | ... (63 lignes au total)
+    [data files/SI/Fig.S2] 2 fichiers, extensions ['.txt'], 60 Ko
+      - FigS2a.txt (30 Ko)
+        | ��c m - 1 	 N S _ 6 3 3 n m _ R a m a n 
+        |  
+        |  1 0 4 . 5 0 5 3 2 	 1 2 3 . 6 1 6 5 
+        |  
+        |  1 0 5 . 0 0 4 8 	 9 2 . 4 3 9 9 4 
+        |  
+        |  1 0 5 . 5 0 4 2 1 	 - 8 8 . 7 3 7 6 8 
+        |  
+        | ... (725 lignes au total)
+      - FigS2b.txt (30 Ko)
+        | ��C m - 1 	 3 4 S _ 6 3 3 n m _ R a m a n 
+        |  
+        |  1 0 0 . 9 3 4 3 2 	 
+        |  
+        |  1 0 1 . 4 3 4 2 2 	 
+        |  
+        |  1 0 1 . 9 3 4 0 6 	 
+        |  
+        | ... (755 lignes au total)
+    [data files/SI/Fig.S3-S4] 7 fichiers, extensions ['.txt'], 644 Ko
+      - 0T.txt (95 Ko)
+        | ��e V 	 0 T _ N S _ s + 	 e V 	 0 T _ N S _ s - 	 e V 	 0 T _ 3 2 S _ s + 	 e V 	 0 T _ 3 2 S _ s - 	 e V 	 0 T _ 3 4 S _ s + 	 e V 	 0 T _ 3 4 S _ s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 5 3 9 1 8 	 1 . 7 7 5 4 4 	 0 . 2 1 9 7 5 	 1 . 7 7 5 4 4 	 0 . 5 2 9 8 8 	 1 . 7 7 5 4 4 	 0 . 4 7 5 4 6 	 1 . 7 8 5 8 2 	 0 . 4 6 1 1 3 	 1 . 7 7 5 4 4 	 0 . 5 1 4 8 8 
+        |  
+        |  1 . 7 7 6 4 8 	 0 . 5 3 9 2 2 	 1 . 7 7 6 4 8 	 0 . 2 1 9 8 1 	 1 . 7 7 6 1 5 	 0 . 5 3 1 0 7 	 1 . 7 7 6 1 1 	 0 . 4 7 5 5 9 	 1 . 7 8 6 7 	 0 . 4 6 3 9 5 	 1 . 7 7 6 3 2 	 0 . 5 1 5 8 9 
+        |  
+        |  1 . 7 7 7 5 3 	 0 . 5 3 9 2 7 	 1 . 7 7 7 5 3 	 0 . 2 1 9 8 9 	 1 . 7 7 6 8 6 	 0 . 5 3 2 3 3 	 1 . 7 7 6 7 8 	 0 . 4 7 5 7 4 	 1 . 7 8 7 5 7 	 0 . 4 6 7 0 6 	 1 . 7 7 7 2 	 0 . 5 1 6 9 9 
+        |  
+        | ... (602 lignes au total)
+      - 10T.txt (91 Ko)
+        | ��e V 	 1 0 T _ N S _ s + 	 e V 	 1 0 T _ N S _ s - 	 e V 	 1 0 T _ 3 2 S _ s + 	 e V 	 1 0 T _ 3 2 S _ s - 	 e V 	 1 0 T _ 3 4 S _ s + 	 e V 	 1 0 T _ 3 4 S _ s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 5 6 8 1 5 	 1 . 7 7 5 4 4 	 0 . 2 1 2 6 5 	 1 . 7 7 5 4 4 	 0 . 4 0 0 8 	 1 . 7 7 5 4 4 	 0 . 0 5 4 5 9 	 1 . 7 7 5 4 4 	 0 . 1 1 0 7 8 	 1 . 7 7 5 4 4 	 0 . 4 4 3 2 3 
+        |  
+        |  1 . 7 7 6 4 8 	 0 . 5 6 8 4 2 	 1 . 7 7 6 2 8 	 0 . 2 1 2 8 4 	 1 . 7 7 6 3 8 	 0 . 4 0 1 7 8 	 1 . 7 7 6 2 7 	 0 . 0 5 7 7 5 	 1 . 7 7 6 3 4 	 0 . 1 1 9 4 1 	 1 . 7 7 6 2 4 	 0 . 4 4 3 4 2 
+        |  
+        |  1 . 7 7 7 5 3 	 0 . 5 6 8 7 3 	 1 . 7 7 7 1 1 	 0 . 2 1 3 0 5 	 1 . 7 7 7 3 2 	 0 . 4 0 2 8 7 	 1 . 7 7 7 0 9 	 0 . 0 6 1 0 5 	 1 . 7 7 7 2 5 	 0 . 1 2 8 6 3 	 1 . 7 7 7 0 4 	 0 . 4 4 3 6 3 
+        |  
+        | ... (522 lignes au total)
+      - 14T.txt (96 Ko)
+        | ��e V 	 1 4 T _ N S _ s + 	 e V 	 1 4 T _ N S _ s - 	 e V 	 1 4 T _ 3 2 S _ s + 	 e V 	 1 4 T _ 3 2 S _ s - 	 e V 	 1 4 T _ 3 4 S _ s + 	 e V 	 1 4 T _ 3 4 S _ s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 3 5 1 6 4 	 1 . 7 7 5 4 4 	 0 . 1 8 6 	 1 . 7 7 5 4 4 	 0 . 0 2 7 8 1 	 1 . 7 8 7 0 7 	 0 . 4 6 3 2 6 	 1 . 7 7 5 4 4 	 0 . 0 5 3 2 3 	 1 . 7 7 5 4 4 	 0 . 0 1 6 
+        |  
+        |  1 . 7 7 6 4 8 	 0 . 3 5 1 8 2 	 1 . 7 7 6 2 8 	 0 . 1 8 6 3 6 	 1 . 7 7 6 3 6 	 0 . 0 3 0 5 9 	 1 . 7 8 7 9 1 	 0 . 4 6 3 4 5 	 1 . 7 7 6 3 7 	 0 . 0 5 8 3 4 	 1 . 7 7 6 0 8 	 0 . 0 1 7 0 7 
+        |  
+        |  1 . 7 7 7 5 3 	 0 . 3 5 2 0 2 	 1 . 7 7 7 1 1 	 0 . 1 8 6 7 4 	 1 . 7 7 7 2 8 	 0 . 0 3 3 6 3 	 1 . 7 8 8 7 4 	 0 . 4 6 3 6 6 	 1 . 7 7 7 3 	 0 . 0 6 3 8 9 	 1 . 7 7 6 7 1 	 0 . 0 1 8 2 1 
+        |  
+        | ... (659 lignes au total)
+      - 1T.txt (92 Ko)
+        | ��e V 	 1 T _ N S _ s + 	 e V 	 1 T _ N S _ s - 	 e V 	 1 T _ 3 2 S _ s + 	 e V 	 1 T _ 3 2 S _ s - 	 e V 	 1 T _ 3 4 S _ s + 	 e V 	 1 T _ 3 4 S _ s - 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 2 3 7 8 7 	 1 . 7 7 5 4 4 	 0 . 1 3 5 4 	 1 . 7 7 5 4 4 	 0 . 2 9 3 2 7 	 1 . 7 7 5 4 4 	 0 . 0 9 0 2 2 	 1 . 7 8 4 9 8 	 0 . 6 8 8 5 8 	 1 . 7 8 7 9 1 	 0 . 4 8 8 6 2 
+        |  
+        |  1 . 7 7 6 2 8 	 0 . 2 3 7 9 1 	 1 . 7 7 6 2 8 	 0 . 1 3 5 5 3 	 1 . 7 7 6 3 3 	 0 . 2 9 4 0 7 	 1 . 7 7 6 3 2 	 0 . 0 9 4 2 6 	 1 . 7 8 5 8 4 	 0 . 6 8 8 9 4 	 1 . 7 8 8 7 8 	 0 . 4 8 9 6 3 
+        |  
+        |  1 . 7 7 7 1 1 	 0 . 2 3 7 9 4 	 1 . 7 7 7 1 1 	 0 . 1 3 5 6 8 	 1 . 7 7 7 2 1 	 0 . 2 9 4 9 5 	 1 . 7 7 7 1 9 	 0 . 0 9 8 4 4 	 1 . 7 8 6 6 9 	 0 . 6 8 9 3 5 	 1 . 7 8 9 6 4 	 0 . 4 9 0 7 4 
+        |  
+        | ... (502 lignes au total)
+    [data files/SI/Fig.S5] 7 fichiers, extensions ['.txt'], 52 Ko
+      - FigS5a.txt (50 Ko)
+        | ��e V 	 X 0 	 e V 	 X X 0 	 e V 	 X - 	 e V 	 L X 1 	 e V 	 L X 2 	 e V 	 D e f e c t 	 e V 	 C u m u l a t i v e 
+        |  
+        |  1 . 7 7 5 4 4 	 0 . 5 1 2 7 5 	 1 . 7 7 5 4 4 	 0 . 5 1 2 7 5 	 1 . 7 7 5 4 4 	 0 . 5 1 2 7 5 	 1 . 7 7 5 4 4 	 0 . 5 1 2 7 5 	 1 . 7 7 5 4 4 	 0 . 5 1 2 7 5 	 1 . 7 7 5 4 4 	 0 . 5 2 9 8 8 	 1 . 7 7
+        |  
+        |  1 . 7 9 9 1 9 	 0 . 5 1 2 7 5 	 1 . 7 9 8 8 2 	 0 . 5 1 2 7 5 	 1 . 7 9 4 4 	 0 . 5 1 2 7 5 	 1 . 7 9 4 4 9 	 0 . 5 1 2 7 5 	 1 . 8 0 8 6 7 	 0 . 5 1 2 7 5 	 1 . 7 7 9 2 6 	 0 . 5 3 7 2 5 	 1 . 7 7 6
+        |  
+        |  1 . 8 2 2 9 4 	 0 . 5 1 2 7 5 	 1 . 8 2 2 1 9 	 0 . 5 1 2 7 5 	 1 . 8 1 3 3 5 	 0 . 5 1 2 7 5 	 1 . 8 1 3 5 3 	 0 . 5 1 2 7 5 	 1 . 8 4 1 9 1 	 0 . 5 1 6 5 6 	 1 . 7 8 6 6 4 	 0 . 5 6 0 1 9 	 1 . 7 7
+        |  
+        | ... (584 lignes au total)
+      - FigS5b.txt (434 o)
+        | ��T e m p   ( K ) 	 X 0 _ p e a k 	 E r r o r 
+        |  
+        |  4 	 2 . 0 3 9 9 4 	 7 . 7 8 E - 0 4 
+        |  
+        |  2 0 	 2 . 0 3 7 7 	 0 . 0 0 1 2 5 
+        |  
+        |  6 0 	 2 . 0 3 2 3 1 	 3 . 5 7 E - 0 4 
+        |  
+        | ... (11 lignes au total)
+      - FigS5c.txt (394 o)
+        | ��T e m p   ( K ) X - _ p e a k 	 E r r o r 
+        |  
+        |  4 	 1 . 9 8 8 0 5 	 2 . 0 3 E - 0 4 
+        |  
+        |  2 0 	 1 . 9 9 1 3 2 	 3 . 9 5 E - 0 4 
+        |  
+        |  6 0 	 1 . 9 9 7 	 
+        |  
+        | ... (11 lignes au total)
+      - FigS5d.txt (380 o)
+        | ��T e m p   ( K ) 	 L X _ 1 _ p e a k 	 E r r o r 
+        |  
+        |  4 	 1 . 9 5 7 0 7 	 1 . 8 4 E - 0 4 
+        |  
+        |  2 0 	 1 . 9 5 8 5 6 	 3 . 3 9 E - 0 4 
+        |  
+        |  6 0 	 1 . 9 5 8 8 	 1 . 9 5 E - 0 4 
+        |  
+        | ... (11 lignes au total)
+    [data files/SI/Fig.S6] 1 fichiers, extensions ['.txt'], 470 o
+      - Fig.S6.txt (470 o)
+        | ��	 G a i n _ N S 	 G a i n _ 3 2 S 	 G a i n _ 3 4 S 
+        |  
+        |  0 	 2 9 . 1 0 3 3 1 	 7 8 . 5 1 	 7 9 . 2 5 7 7 
+        |  
+        |  1 	 2 9 . 7 9 4 3 3 	 7 8 . 5 9 2 7 8 	 7 7 . 9 3 4 8 5 
+        |  
+        |  3 	 3 0 . 5 6 1 7 1 	 7 9 . 2 8 8 2 4 	 7 9 . 1 0 9 5 5 
+        |  
+        | ... (9 lignes au total)
+    [data files/SI/Fig.S7] 2 fichiers, extensions ['.txt'], 1 Ko
+      - FigS7a.txt (538 o)
+        | ��	 3 2 S _ D O P 	 E r r o r 	 3 4 S _ D O P 	 E r r o r 
+        |  
+        |  0 	 9 . 2 2 8 4 5 	 0 . 2 5 2 5 6 	 3 . 8 9 5 5 1 	 1 . 7 3 4 2 7 
+        |  
+        |  1 	 1 8 . 2 5 3 9 7 	 0 . 7 3 5 2 6 	 0 . 8 5 0 5 7 	 0 . 1 8 1 0 1 
+        |  
+        |  3 	 - - 	 	 1 . 2 1 4 9 1 	 0 . 1 7 1 5 7 
+        |  
+        | ... (9 lignes au total)
+      - FigS7b.txt (570 o)
+        | ��	 3 2 S _ D O P 	 E r r o r 	 3 4 S _ D O P 	 E r r o r 
+        |  
+        |  0 	 1 9 . 1 6 4 5 5 	 2 . 6 4 0 4 8 	 3 2 . 6 2 6 9 	 4 . 4 0 2 4 3 
+        |  
+        |  1 	 3 3 . 6 0 1 9 8 	 1 . 8 6 6 3 8 	 2 8 . 8 7 6 	 0 . 8 2 8 2 5 
+        |  
+        |  3 	 3 8 . 0 5 2 2 9 	 1 . 7 3 3 9 	 4 1 . 6 5 8 2 	 3 . 6 2 5 5 6 
+        |  
+        | ... (9 lignes au total)
+    [data files/SI/Fig.S8] 6 fichiers, extensions ['.txt'], 3 Ko
+      - FigS8a.txt (408 o)
+        | ��B   ( T ) 	 X 0 - X T 	 X 0 - X S 	 X 0 - L X 1 	 	 X 0 - L X 2 
+        |  
+        |  7 	 - 1 . 3 2 8 2 1 	 - 1 . 5 9 5 5 7 	 0 . 8 1 6 5 9 
+        |  
+        |  5 	 - 1 . 1 8 1 7 8 	 - 1 . 4 1 0 7 7 	 
+        |  
+        |  1 4 	 - 1 . 2 8 0 9 5 	 - 1 . 3 7 2 2 7 	 1 . 5 0 0 1 1 
+        |  
+        | ... (8 lignes au total)
+      - FigS8b.txt (458 o)
+        | ��B   ( T ) 	 X 0 - X T 	 X 0 - X S 	 X 0 - L X 1 	 X 0 - L X 2 
+        |  
+        |  1 	 	 1 . 6 0 1 7 9 	 1 . 2 3 3 1 4 	 1 . 7 9 3 7 8 
+        |  
+        |  3 	 - 0 . 1 0 6 2 7 1 . 8 8 1 2 6 	 1 . 1 4 9 8 8 	 1 . 6 5 3 6 
+        |  
+        |  5 	 0 . 0 0 5 1 3 	 2 . 2 3 6 0 3 	 1 . 7 3 4 6 	 2 . 7 2 3 7 8 
+        |  
+        | ... (8 lignes au total)
+      - FigS8c.txt (476 o)
+        | ��B   ( T ) 	 X 0 - X T 	 X 0 - X S 	 X 0 - L X 1 	 X 0 - L X 2 
+        |  
+        |  1 	 - 1 . 0 8 9 3 3 	 - 1 . 6 6 9 2 9 	 	 
+        |  
+        |  3 	 0 . 8 9 7 5 4 	 2 . 1 7 5 9 	 0 . 9 3 8 4 8 	 - 3 . 6 9 3 6 4 
+        |  
+        |  5 	 0 . 5 4 6 0 8 	 1 . 5 6 8 1 7 	 0 . 7 5 2 0 1 	 - 3 . 9 4 2 2 8 
+        |  
+        | ... (8 lignes au total)
+      - FigS8d.txt (590 o)
+        | ��B ( T ) 	 X 0 s + - X 0 s - 	 X T s + - X T s - 	 X S s + - X S s - 	 L X 1 s + - L X 1 s - 
+        |  
+        |  7 	 - 3 . 0 7 2 7 6 	 - 0 . 1 5 2 6 9 	 - 0 . 1 8 	 - 1 4 . 5 7 8 0 4 
+        |  
+        |  5 	 - 2 . 5 1 6 7 5 	 - 0 . 3 3 2 7 5 	 - 0 . 5 1 	 - 1 3 . 6 8 3 3 4 
+        |  
+        |  1 4 	 - 4 . 1 1 6 7 9 	 0 . 5 6 0 7 	 	 - 1 7 . 8 2 0 0 1 
+        |  
+        | ... (9 lignes au total)
+
+## WSe2\Zenodo_12696856  (16 fichiers, 572 Ko)
+  - 488nm_1L (29 Ko)
+      | 7.487678568080419872e+00	9.074146439187928959e-01
+      | 8.473785868486505279e+00	8.360311899332314445e-01
+      | 9.459747859139039150e+00	7.683641040999789062e-01
+      | 1.044556457401855809e+01	7.379977808120357086e-01
+      | 1.143123604710560315e+01	6.863006697348408292e-01
+      | 1.241676231238071182e+01	6.585960228244529535e-01
+      | 1.340214340382442337e+01	6.168423714147966974e-01
+      | 1.438737935541728064e+01	6.030986862929614833e-01
+      | ... (573 lignes au total)
+  - 488nm_2L (29 Ko)
+      | 6.522113399037603010e+00	8.346940227519067390e-01
+      | 7.508366043177781002e+00	7.012271695394337589e-01
+      | 8.494473343583866409e+00	6.316743267406713658e-01
+      | 9.480435334236400280e+00	5.692871903420345658e-01
+      | 1.046625204911591922e+01	5.271856296129709962e-01
+      | 1.145192352220296428e+01	4.997198967732292552e-01
+      | 1.243744978747807295e+01	4.695013865659757868e-01
+      | 1.342283087892178450e+01	5.252934083858441516e-01
+      | ... (574 lignes au total)
+  - 488nm_3L (29 Ko)
+      | 6.520774998657766552e+00	6.448008559768357850e-01
+      | 7.507027642797944544e+00	5.566408257356807443e-01
+      | 8.493134943204029952e+00	5.093546042004107877e-01
+      | 9.479096933856563822e+00	4.669722994768700786e-01
+      | 1.046491364873608276e+01	4.219609311782287486e-01
+      | 1.145058512182312782e+01	4.052055980332299745e-01
+      | 1.243611138709823649e+01	3.681814803971731886e-01
+      | 1.342149247854194805e+01	3.671974058514053674e-01
+      | ... (574 lignes au total)
+  - 488nm_5L (29 Ko)
+      | 6.508782790552340991e+00	3.318710340229554134e+00
+      | 7.495035434692518983e+00	3.251499313170257643e+00
+      | 8.481142735098604390e+00	3.117334215883429405e+00
+      | 9.467104725751138261e+00	3.076353067635130056e+00
+      | 1.045292144063065720e+01	3.212359926681797706e+00
+      | 1.143859291371770226e+01	3.590326459636180356e+00
+      | 1.242411917899281093e+01	3.847164069527548413e+00
+      | 1.340950027043652248e+01	3.632025214069064312e+00
+      | ... (574 lignes au total)
+  - 488nm_bulk (29 Ko)
+  - 532nm_1L (35 Ko)
+  - 532nm_2L (35 Ko)
+  - 532nm_3L (35 Ko)
+  - 532nm_4L (35 Ko)
+  - 532nm_5L (35 Ko)
+  - 532nm_bulk (35 Ko)
+  - 785nm_1L (43 Ko)
+  - 785nm_2L (43 Ko)
+  - 785nm_3L (43 Ko)
+  - 785nm_5L (43 Ko)
+  - 785nm_bulk (43 Ko)
+  (12 autres fichiers non détaillés)
+
+## WSe2\Zenodo_17079939  (1 fichiers, 52 Mo)
+  - Data.7z (52 Mo)
+      archive .7z/.rar : l'extraire (clic droit > Extraire) puis relancer

@@ -1,0 +1,51 @@
+{
+  "n_cv": 3750,
+  "n_reel": 521,
+  "cv_acc_famille": 0.4730666666666667,
+  "cv_taux_ambigu": 0.24826666666666666,
+  "cv_taux_inconnu": 0.13013333333333332,
+  "cv_confusion_famille": [
+    [
+      878,
+      140,
+      14
+    ],
+    [
+      188,
+      663,
+      246
+    ],
+    [
+      425,
+      296,
+      233
+    ]
+  ],
+  "cv_rapport_famille": [
+    {
+      "famille": "TMD",
+      "precision": 0.5888665325285044,
+      "rappel": 0.7024,
+      "f1": 0.6406421014228384,
+      "support": 1250
+    },
+    {
+      "famille": "carbone",
+      "precision": 0.6032757051865332,
+      "rappel": 0.5304,
+      "f1": 0.5644955300127714,
+      "support": 1250
+    },
+    {
+      "famille": "h-BN",
+      "precision": 0.4726166328600406,
+      "rappel": 0.1864,
+      "f1": 0.26735513482501433,
+      "support": 1250
+    }
+  ],
+  "cv_acc_materiau_tmd_couvert": 0.25,
+  "n_tmd_couvert": 80,
+  "reel_acc_famille": 0.9865642994241842,
+  "reel_acc_materiau": 0.6506717850287908
+}
