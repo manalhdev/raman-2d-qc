@@ -100,27 +100,22 @@ def main():
     print(f"\nClassification par règles de {len(idx_reel)} spectres réels...")
     resultats_reel = classifier_tous(X[idx_reel], grille)
 
-    preds_fam_r = [r["famille"] for r in resultats_reel]
-    acc_fam_reel = np.mean(np.array(preds_fam_r) == "TMD")
+    preds_fam_r = np.array([r["famille"] for r in resultats_reel])
+    vrais_fam_r = lab_reel["famille"].to_numpy()
+    acc_fam_reel = float(np.mean(preds_fam_r == vrais_fam_r))
 
+    # la règle donne directement des noms usuels (graphite, pas "C") -> equivalence plus simple que pour le ML
     vrais_mat_r = lab_reel["materiau"].tolist()
-    correct_mat_reel = []
-    for r, vrai_m in zip(resultats_reel, vrais_mat_r):
-        pm = r["materiau"]
-        if vrai_m == "WS2":
-            correct_mat_reel.append(pm == "WS2")
-        elif vrai_m == "MoSe2/WSe2":
-            correct_mat_reel.append(pm in ("MoSe2", "WSe2"))
-        else:
-            correct_mat_reel.append(False)
+    EQUIV_MATERIAU = {"WS2": {"WS2"}, "MoS2": {"MoS2"}, "MoSe2/WSe2": {"MoSe2", "WSe2"}, "graphite": {"graphite"}}
+    correct_mat_reel = [r["materiau"] in EQUIV_MATERIAU.get(vrai_m, set()) for r, vrai_m in zip(resultats_reel, vrais_mat_r)]
     acc_mat_reel = float(np.mean(correct_mat_reel))
 
-    print(f"Accuracy famille sur le réel (vrai label = TMD) : {acc_fam_reel:.3f}")
+    print(f"Accuracy famille sur le réel (528 spectres, familles vraies) : {acc_fam_reel:.3f}")
     print(f"Accuracy matériau sur le réel : {acc_mat_reel:.3f}")
     print("Détail par source réelle :")
     for source in sorted(set(lab_reel["source"])):
         m = (lab_reel["source"] == source).to_numpy()
-        acc_f_src = np.mean(np.array(preds_fam_r)[m] == "TMD")
+        acc_f_src = np.mean(preds_fam_r[m] == vrais_fam_r[m])
         acc_m_src = np.mean(np.array(correct_mat_reel)[m])
         print(f"  {source:25s} n={m.sum():4d}  acc_famille={acc_f_src:.3f}  acc_materiau={acc_m_src:.3f}")
 

@@ -184,17 +184,23 @@ def regle_materiau_tmd(pics):
         if 50 <= ecart <= 80:
             return "WS2", None
 
-    if a1_pic_large and not bas_pic:
-        return ("MoS2" if a1_pic_large["position"] < 413 else "WS2"), None
-
-    principal = max(pics, key=lambda p: p["hauteur"], default=None)
-    if principal and 232 <= principal["position"] <= 258:
+    # Extension (hors fiche stricte) : au lieu de prendre "le pic le plus haut du spectre entier"
+    # comme candidat seleniure (ce qui laisse un mode resonant quelconque usurper la place), on
+    # compare explicitement le meilleur candidat de la zone seleniures (232-258) a celui de la
+    # zone sulfures (398-428) ; l'hypothese seleniure n'est retenue que si elle n'est pas nettement
+    # plus faible. Objectif : eviter que MoSe2/WSe2 soit classe S-TMD quand un pic secondaire,
+    # amplifie par resonance, depasse en hauteur le vrai pic Se.
+    pic_se = _pic_max_zone(pics, (232, 258))
+    if pic_se and (not a1_pic_large or pic_se["hauteur"] >= 0.7 * a1_pic_large["hauteur"]):
         proche_282 = _pic_max_zone(pics, (282, 292))
-        if principal["position"] < 246 or proche_282:
+        if pic_se["position"] < 246 or proche_282:
             return "MoSe2", None
-        proche_287 = _pic_max_zone([p for p in pics if p is not principal], (280, 294))
+        proche_287 = _pic_max_zone([p for p in pics if p is not pic_se], (280, 294))
         if not proche_287:
             return "WSe2", None
+
+    if a1_pic_large and not bas_pic:
+        return ("MoS2" if a1_pic_large["position"] < 413 else "WS2"), None
 
     return "inconnu", None
 

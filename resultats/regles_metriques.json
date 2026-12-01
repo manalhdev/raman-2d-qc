@@ -1,6 +1,6 @@
 {
   "n_cv": 3750,
-  "n_reel": 521,
+  "n_reel": 528,
   "cv_acc_famille": 0.4730666666666667,
   "cv_taux_ambigu": 0.24826666666666666,
   "cv_taux_inconnu": 0.13013333333333332,
@@ -44,8 +44,8 @@
       "support": 1250
     }
   ],
-  "cv_acc_materiau_tmd_couvert": 0.25,
+  "cv_acc_materiau_tmd_couvert": 0.35,
   "n_tmd_couvert": 80,
-  "reel_acc_famille": 0.9865642994241842,
-  "reel_acc_materiau": 0.6506717850287908
+  "reel_acc_famille": 0.9867424242424242,
+  "reel_acc_materiau": 0.8352272727272727
 }
