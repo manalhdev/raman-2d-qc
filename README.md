@@ -122,17 +122,23 @@ python -m raman_qc.pipeline analyser ../demo/exemples/mesure_WS2_4K.csv       # 
 
 | Modèle (ligne de base ALS) | Validation aléatoire | Validation groupée (matériaux inconnus) | Spectres réels (521 TMD, 100-620 cm⁻¹) |
 |---|---|---|---|
-| XGBoost sur 8 pics (position, hauteur, largeur) | 98,9 % | **73,1 %** (carbone 67, h-BN 53, TMD 99) | 79 % |
-| XGBoost sur le spectre | 99,6 % | 33,8 % (carbone 2, h-BN 0, TMD 100) | 86 % |
-| CNN 1D, ensemble de 3 | 94,9 % | 51,0 % | 87 % |
+| XGBoost sur 8 pics, **hyperparamètres optimisés le 01/12** (`scripts/optimiser_xgboost_pics.py`) | 96,1 % | **80,7 %** (carbone 73, h-BN 73, TMD 96) | 76 % |
+| XGBoost sur le spectre | 99,2 % | 33,5 % (carbone 1, h-BN 0, TMD 100) | 87 % |
+| CNN 1D, ensemble de 3 | 94,8 % | 50,1 % | 87 % |
 | TabPFN | non exécuté (licence Hugging Face à accepter, cellule prête) | | |
 
+- **Meilleur modèle optimisé le 01/12** : recherche aléatoire (150 essais, validée par les mêmes plis groupés)
+  sur XGBoost pics, seul modèle qui généralise à un matériau nouveau. Score groupé 73,1 % → 80,7 % (F1 macro
+  0,72 → 0,81), surtout grâce au h-BN (rappel 53 % → 73 %), sans rien perdre sur les 7 spectres réels à 532 nm
+  (toujours 7/7). Revers trouvé en vérifiant : la précision carbone sur l'ensemble des 528 mesures réelles
+  baisse (0,16 → 0,10, plus de faux « carbone » parmi les 524 TMD réels). Détail : section 3.c de
+  [`docs/versions_et_resultats.md`](docs/versions_et_resultats.md).
 - Les features de pics sont les seules à bien se transférer à un matériau nouveau ; une courbe du notebook montre
   qu'il faut ~20 matériaux par famille pour dépasser 90 % (carbone et h-BN n'en ont que 3).
 - Ligne de base ALS : WS₂ réel brut de 19 % à 82 % (XGBoost spectre). Le SVM + SNIP de `comparer_modeles.py`
   a 99,4 % sur le réel mais ne reconnaît qu'1 graphite réel sur 4 (il répond presque toujours TMD).
 - 7 spectres réels à 532 nm (RRUFF + Mendeley, ajoutés le 23/11) : XGBoost pics et CNN 7/7.
-- Prédiction conforme calibrée sur un pli de matériaux non vus : couverture 91 % sur matériaux inconnus contre 59 %
+- Prédiction conforme calibrée sur un pli de matériaux non vus : couverture 94 % sur matériaux inconnus contre 65 %
   avec la calibration aléatoire habituelle ; 88 % sur le réel.
 - Hors domaine : distance cosinus au plus proche voisin (AUC 0,96 à 1,0) bien meilleure que l'Isolation Forest (0,63 à 0,83).
 - Données classées théorique (DFT, simulé) / expérimental (brut, traité, positions de pics) : `resultats/shortlist_v3/catalogue_donnees.csv`.
