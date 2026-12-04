@@ -42,7 +42,24 @@ Versions du dataset et résultats : [`docs/versions_et_resultats.md`](docs/versi
 Détails : [`docs/README_dataset.md`](docs/README_dataset.md), [`data/v2/README_v2.md`](data/v2/README_v2.md),
 [`data/v3/README_v3.md`](data/v3/README_v3.md).
 
-## Démarrage rapide
+## Analyser un spectre : `predire()`
+
+```bash
+pip install -e .            # package raman_qc (numpy, scipy, pandas) ; options : .[excel] .[demo] .[reseau] .[tests]
+python -m raman_qc predire data/sources/rruff/R050209_MoS2_532nm_raw.txt     # ou : raman-qc predire …
+python -m raman_qc predire mes_spectres/*.txt --json                       # une ligne JSON par fichier
+streamlit run demo/app_predire.py                                          # démo branchée sur predire()
+```
+```python
+from raman_qc import predire
+r = predire("spectre.txt")              # chemin, fichier ouvert, octets… ou predire(x, y)
+r["famille"], r["materiau"], r["couches"], r["qualite"], r["confiance"], r["avertissements"]
+```
+Format de sortie commun à toute l'équipe et choix techniques : [`docs/backend_predire.md`](docs/backend_predire.md).
+Le lecteur `lire_spectre()` accepte les fichiers RRUFF, Zenodo, `data/stage`, CSV/TXT (virgule, point-virgule,
+tabulation, espaces, virgule décimale) et Excel. Tests : `pytest`.
+
+## Démarrage rapide (datasets simulés)
 
 ```bash
 pip install -r requirements.txt
