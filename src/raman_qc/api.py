@@ -1,0 +1,134 @@
+"""Point d'entrée unique : ``predire(spectre) → {famille, materiau, couches, qualite, purete, confiance, …}``.
+
+Format commun fixé pour toute l'équipe (tâche 4) :
+
+    {
+      "famille":   "TMD" | "carbone" | "h-BN" | "autre" | "substrat seul" | "inconnu",
+      "materiau":  "MoS2" | "WS2" | "MoSe2" | "WSe2" | "graphene" | "graphite" | "oxyde de graphene" | "h-BN" | "inconnu",
+      "couches":   "1L" | "2L" | "3-4L" | ">=2L" | "massif" | None,
+      "qualite":   {"verdict", "ID_IG", "largeur_G"} pour le carbone, sinon None,
+      "purete":    {"verdict"} pour le carbone, sinon None,
+      "confiance": probabilité du réseau pour le matériau retenu (0 à 1) quand c'est le réseau qui décide,
+                   None quand c'est la règle (la règle ne donne pas de probabilité),
+      "decision":  "regle" | "reseau",
+      "avis_reseau": {"materiau", "probabilite"} en mode hybride (ce que le réseau aurait répondu), sinon None,
+      "methode":   "regle" | "hybride",
+      "pics":      [{"position", "hauteur", "largeur"}, ...],     # cm⁻¹, après recalage silicium
+      "avertissements": [...],
+      "version":   "x.y.z",
+    }
+
+La confiance n'est pas calibrée (voir la tâche 3, ECE) : c'est la probabilité brute du réseau.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from . import __version__
+from .couches import estimer_couches
+from .identification import FAMILLE_DE, Reseau, combiner, identifier_par_regle, variables_reseau
+from .lecture import Spectre, lire_spectre
+from .pics import preparer
+from .qualite import mesurer_purete, mesurer_qualite
+
+__all__ = ["predire", "METHODES"]
+
+METHODES = ("hybride", "regle")
+LASER_REFERENCE = 532.0
+_reseaux: dict = {}
+
+
+def _reseau(chemin=None) -> Reseau | None:
+    cle = str(chemin)
+    if cle not in _reseaux:
+        _reseaux[cle] = Reseau(chemin) if Reseau.disponible(chemin) else None
+    return _reseaux[cle]
+
+
+def _arrondir_pics(pics):
+    return [{"position": round(p["position"], 1), "hauteur": float(f"{p['hauteur']:.4g}"),
+             "largeur": round(p["largeur"], 1)} for p in pics]
+
+
+def predire(source, y=None, *, methode: str = "hybride", laser_nm: float | None = None,
+            poids_reseau: str | Path | None = None, details: bool = False) -> dict:
+    """Analyse un spectre Raman.
+
+    Paramètres
+    ----------
+    source : chemin, objet fichier, octets, ``Spectre``, ou tableau des nombres d'onde (cm⁻¹) si ``y`` est donné.
+    y : intensités, si ``source`` est le tableau des nombres d'onde.
+    methode : « hybride » (règle + réseau, par défaut) ou « regle » (règle seule, sans apprentissage).
+    laser_nm : longueur d'onde du laser, si le fichier ne l'indique pas.
+    poids_reseau : fichier de poids à utiliser à la place de celui du package.
+    details : ajoute le spectre préparé (« spectre » : grille et intensité corrigée) pour les graphiques.
+    """
+    if methode not in METHODES:
+        raise ValueError(f"methode doit valoir {METHODES}, pas {methode!r}")
+
+    if y is not None:
+        sp = Spectre(x=np.asarray(source, float), y=np.asarray(y, float), format="tableaux")
+    elif isinstance(source, Spectre):
+        sp = source
+    else:
+        sp = lire_spectre(source)
+    avert = list(sp.avertissements)
+    laser = laser_nm if laser_nm is not None else sp.laser_nm
+
+    prep = preparer(sp.x, sp.y)
+    res = {"famille": "inconnu", "materiau": "inconnu", "couches": None, "qualite": None, "purete": None,
+           "confiance": None, "decision": "regle", "avis_reseau": None, "methode": methode, "pics": _arrondir_pics(prep.pics),
+           "avertissements": avert, "version": __version__}
+    if details:
+        res["spectre"] = {"grille": prep.grille, "intensite": prep.corrige}
+
+    if prep.masque_valide.sum() < 20:
+        avert.append("moins de 20 points entre 50 et 3 200 cm⁻¹ : spectre hors de la plage analysée")
+        return res
+    if prep.substrat_seul:
+        res["famille"] = "substrat seul"
+        avert.append("aucun pic en dehors du silicium : la mesure semble prise à côté de l'échantillon")
+        return res
+
+    regle = identifier_par_regle(prep)
+    materiau, decision, confiance = regle["materiau"], "regle", None
+
+    if methode == "hybride":
+        reseau = _reseau(poids_reseau)
+        if reseau is None:
+            avert.append("poids du réseau introuvables : règle seule utilisée (python -m raman_qc entrainer-reseau)")
+            res["methode"] = "regle"
+        else:
+            _, P = reseau.probabilites(variables_reseau(prep, laser))
+            p = P[0]
+            mat_reseau = reseau.materiaux[int(p.argmax())]
+            materiau, decision = combiner(regle["materiau"], mat_reseau, float(p.max()))
+            res["avis_reseau"] = {"materiau": mat_reseau, "probabilite": round(float(p.max()), 3)}
+            if decision == "reseau":
+                confiance = round(float(p.max()), 3)
+
+    famille = FAMILLE_DE.get(materiau, regle["famille"])
+    res.update(famille=famille, materiau=materiau, decision=decision, confiance=confiance,
+               couches=estimer_couches(famille, materiau, prep.pics),
+               qualite=mesurer_qualite(famille, prep.pics),
+               purete=mesurer_purete(famille, materiau))
+
+    # avertissements utiles à la lecture du résultat
+    if regle["ambigu"]:
+        avert.append("famille ambiguë : deux familles ont des pics de hauteur proche")
+    if regle["materiau_brut"] == "indetermine":
+        avert.append("bande 2D non mesurée : impossible de distinguer graphène, graphite et oxyde")
+    if laser is not None and abs(laser - LASER_REFERENCE) > 5:
+        avert.append(f"laser à {laser:.0f} nm : les seuils de la règle sont fixés pour 532 nm")
+    if laser is None:
+        avert.append("longueur d'onde du laser inconnue : seuils de la règle prévus pour 532 nm")
+    if abs(prep.decalage_silicium) > 0.5:
+        avert.append(f"axe recalé de {prep.decalage_silicium:+.1f} cm⁻¹ sur le pic du silicium")
+    if decision == "reseau" and confiance is not None and confiance < 0.9:
+        avert.append("le réseau a décidé parce que la règle ne répondait pas, avec une confiance faible")
+    if decision == "regle" and res["avis_reseau"] and res["avis_reseau"]["materiau"] != materiau:
+        avert.append(f"le réseau proposait {res['avis_reseau']['materiau']} "
+                     f"(probabilité {res['avis_reseau']['probabilite']:.2f}) : la règle a été retenue")
+    return res

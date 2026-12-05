@@ -1,0 +1,169 @@
+# Extraction data/Raw -> data/stage
+
+LECTEUR À ÉCRIRE Graphene\Cambridge_d6a4051b (0 fichiers)
+LECTEUR À ÉCRIRE Graphene\VAMAS_10008276 (1 fichiers)
+  graphène Hall 20230215_transfer_map.txt : 100 points gardés sur 5000 ; axe -746…3250 ; max 1500–1700 à 1583, max 2550–2800 à 2663 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+  graphène Hall 20230327_constricted_map.txt : 100 points gardés sur 9600 ; axe -746…3250 ; max 1500–1700 à 1583, max 2550–2800 à 2671 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+  graphène Hall 20240306_10um_passivated_map.txt : 100 points gardés sur 16200 ; axe -746…3250 ; max 1500–1700 à 1585, max 2550–2800 à 2678 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+  graphène Hall 20230215_10um_transfer_map.txt : 100 points gardés sur 5000 ; axe -746…3250 ; max 1500–1700 à 1580, max 2550–2800 à 2667 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+  graphène Hall 20230221_10um_MA_map.txt : 100 points gardés sur 8400 ; axe -746…3250 ; max 1500–1700 à 1580, max 2550–2800 à 2663 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+  graphène Hall 20230223_10um_HB_map.txt : 100 points gardés sur 8400 ; axe -746…3250 ; max 1500–1700 à 1580, max 2550–2800 à 2667 (attendus ≈ 1585 et ≈ 2680 si l'axe est en cm-1)
+Graphène Hall Graphene\Zenodo_15601462 : 602 spectres
+Graphène capteurs Graphene\Zenodo_21321257 : 5 spectres
+Oxyde de graphène Graphene oxyde\Mendeley_n4nts7hvvx_v2 : 5 spectres
+Oxyde de graphène Graphene oxyde\Mendeley_n4nts7hvvx_v1 : 5 spectres
+RRUFF Graphite\RRUFF : 1 fichiers lus
+  h-BN : 17 fichiers .npy ignorés (cartes de paramètres ajustés, pas des spectres)
+h-BN HbN\Zenodo_7799200 : 101 spectres
+RRUFF MoO3\RRUFF : 1 fichiers lus
+RRUFF MoS2\RRUFF : 2 fichiers lus
+  ATTENTION : MoS2\UW_NIEKNS contient du MoSe2, à ranger dans data/Raw/MoSe2/
+MoSe2 Varsovie MoS2\UW_NIEKNS : 10 spectres
+  cross-modal écarté (fenêtre 225–303 cm-1) : raman141_MCV1-221027B-NT_14604_29688_213939_MCV1-221027B-NT_221028 Center R 4mW 30s 3a TXT.txt
+MoS2 cross-modal MoS2\Zenodo_15533400 : 1390 fichiers, 376 spectres uniques gardés, 1 écartés, 0 illisibles
+  MoS2 cartes MoS2_1744_a_1.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1744_b_1.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1744_b_2.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1744_c_1.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1744_c_2.txt : 9 points gardés sur 9
+  MoS2 cartes MoS2_1744_c_3.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1744_c_test.txt : 100 points gardés sur 1011
+  MoS2 cartes MoS2_1744_d_1.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1748_a_1.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1748_a_2.txt : 64 points gardés sur 64
+  MoS2 cartes MoS2_1748_b_1.txt : 64 points gardés sur 64
+MoS2 cartes MoS2\Zenodo_18391896 : 685 spectres
+  Fig 2a_Raman_MoS2_MoS2@Au.xlsx : colonne « MoS2@Au » ignorée (SERS sur or)
+MoS2 xlsx MoS2\Zenodo_18658130 : 1 spectres
+MoS2 irradié MoS2\Zenodo_19035615 : 4 spectres
+IGNORÉ RRUFF_complet (ajouter --rruff-complet pour le lire)
+RRUFF WS2\RRUFF : 1 fichiers lus
+WS2 isotopes WS2\Zenodo_15310029 : 3 spectres (Fig_1a seulement)
+WSe2 EMPA WSe2\Zenodo_12696856 : 16 fichiers lus
+LECTEUR À ÉCRIRE WSe2\Zenodo_17079939 (1 fichiers)
+  doublon exact de Mendeley_n4nts7hvvx_v2__GO_2_04 : Graphene oxyde\Mendeley_n4nts7hvvx_v1/Raman spectra of Graphene oxide.zip/Raman spectra of Graphene oxide/GO 2_04.txt
+  doublon exact de Mendeley_n4nts7hvvx_v2__GO_4_02 : Graphene oxyde\Mendeley_n4nts7hvvx_v1/Raman spectra of Graphene oxide.zip/Raman spectra of Graphene oxide/GO 4_02.txt
+  doublon exact de Mendeley_n4nts7hvvx_v2__GO_5_02 : Graphene oxyde\Mendeley_n4nts7hvvx_v1/Raman spectra of Graphene oxide.zip/Raman spectra of Graphene oxide/GO 5_02.txt
+  doublon exact de Mendeley_n4nts7hvvx_v2__GO_2.5_02 : Graphene oxyde\Mendeley_n4nts7hvvx_v1/Raman spectra of Graphene oxide.zip/Raman spectra of Graphene oxide/GO 2_5_02.txt
+  doublon exact de Mendeley_n4nts7hvvx_v2__GO_3_03 : Graphene oxyde\Mendeley_n4nts7hvvx_v1/Raman spectra of Graphene oxide.zip/Raman spectra of Graphene oxide/GO 3_03.txt
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1937.330078,Y=219.394638
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1930.021484,Y=214.968094
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1925.146484,Y=225.426804
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1905.619141,Y=218.567978
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1893.392578,Y=235.119461
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1878.695313,Y=244.180695
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1866.427734,Y=233.314377
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1851.683594,Y=226.610046
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1824.583984,Y=245.74823
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1772.605469,Y=244.229813
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1765.154297,Y=232.590973
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1755.207031,Y=241.649338
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1735.279297,Y=250.387634
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1650.052734,Y=271.412323
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1617.236328,Y=278.514252
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1541.013672,Y=284.084442
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1530.796875,Y=292.826874
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1368.240234,Y=310.994415
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1321.212891,Y=330.934052
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1318.59375,Y=325.908264
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1302.853516,Y=325.301453
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1289.716797,Y=343.43988
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1273.923828,Y=336.922272
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1229.015625,Y=336.113068
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1221.066406,Y=359.157562
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1167.876953,Y=371.419952
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1125.083984,Y=372.440369
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1103.607422,Y=384.940155
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1079.380859,Y=389.589325
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=1033.429688,Y=444.619049
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=998.123047,Y=646.635437
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=995.400391,Y=702.352234
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=992.677734,Y=768.456421
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=965.402344,Y=1008.751648
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=962.669922,Y=1017.871765
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=954.466797,Y=951.807739
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=929.8125,Y=638.671631
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=905.085938,Y=552.421631
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=863.716797,Y=532.032043
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=785.958984,Y=567.023499
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=749.617188,Y=595.038086
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=727.177734,Y=615.544739
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=721.558594,Y=641.77063
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=690.585938,Y=703.51825
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=619.783203,Y=1232.269287
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=614.09375,Y=1109.042358
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=594.152344,Y=997.028992
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=585.591797,Y=1114.454102
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=574.164063,Y=1323.315308
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=571.306641,Y=1424.849365
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=554.130859,Y=2096.593262
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=453.267578,Y=248.384552
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=438.763672,Y=311.0784
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=435.859375,Y=333.187927
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=395.105469,Y=465.187134
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=380.503906,Y=505.912292
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=365.878906,Y=558.840454
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=362.951172,Y=588.613953
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=345.363281,Y=600.630371
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=280.570313,Y=759.479919
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=262.818359,Y=791.933411
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=259.855469,Y=796.022766
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=247.996094,Y=802.784241
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=218.277344,Y=832.167786
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=149.544922,Y=953.05127
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=140.541016,Y=909.122375
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=134.533203,Y=933.410889
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=113.472656,Y=874.664307
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=86.322266,Y=26.476093
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=83.298828,Y=18.783117
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=22.646484,Y=-4.239989
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=16.558594,Y=0.0
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-7.835938,Y=5.07068
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-13.943359,Y=4.222684
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-66.037109,Y=1.679287
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-109.166016,Y=5.013729
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-143.199219,Y=1.664933
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-146.300781,Y=3.32872
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-189.816406,Y=2.484514
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-196.050781,Y=5.793194
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-258.626953,Y=2.465657
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-277.484375,Y=0.0
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-315.318359,Y=4.083777
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-318.476563,Y=0.0
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-356.482422,Y=4.065285
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-397.835938,Y=3.237455
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-401.025391,Y=-2.42724
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-439.376953,Y=0.0
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-490.767578,Y=3.204577
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-513.34375,Y=2.397492
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-561.90625,Y=3.974627
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-581.404297,Y=2.379695
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-656.533203,Y=2.360245
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-663.09375,Y=3.930925
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-745.519531,Y=2.337463
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-792.003906,Y=0.775224
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-855.466797,Y=1.539793
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-909.251953,Y=3.061664
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-936.261719,Y=4.579066
+  écarté (moins de 50 points) : MoS2\Zenodo_18391896/MoS2_1744_c_test.txt#X=-946.410156,Y=6.098709
+
+LASER INCONNU (à lire dans l'article puis à mettre dans LASER_MANUEL) : UW_NIEKNS, Zenodo_15310029, Zenodo_15533400, Zenodo_15601462, Zenodo_18391896, Zenodo_18658130, Zenodo_21321257, Zenodo_7799200
+
+Total : 1713 spectres, 244 échantillons
+
+famille          materiau                 source  spectres  echantillons
+    TMD              MoS2                  RRUFF         2             2
+    TMD              MoS2        Zenodo_15533400       376           196
+    TMD              MoS2        Zenodo_18391896       585             6
+    TMD              MoS2        Zenodo_18658130         1             1
+    TMD              MoS2        Zenodo_19035615         4             4
+    TMD             MoSe2              UW_NIEKNS        10            10
+    TMD               WS2                  RRUFF         1             1
+    TMD               WS2        Zenodo_15310029         3             3
+    TMD              WSe2        Zenodo_12696856        16             6
+  autre              MoO3                  RRUFF         1             1
+carbone          graphene        Zenodo_15601462       602             6
+carbone          graphene        Zenodo_21321257         5             1
+carbone          graphite                  RRUFF         1             1
+carbone oxyde de graphene Mendeley_n4nts7hvvx_v2         5             5
+   h-BN              h-BN         Zenodo_7799200       101             1

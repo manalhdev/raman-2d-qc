@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raman_qc"
+dynamic = ["version"]
+description = "Analyse de spectres Raman de matériaux 2D : identification, couches, qualité (PI² n°156, ESILV)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+reseau = ["torch>=2.0", "scikit-learn>=1.3"]          # réentraîner le réseau (inutile pour prédire)
+modeles = ["scikit-learn>=1.3", "xgboost>=2.0", "joblib>=1.3", "matplotlib>=3.7"]
+demo = ["streamlit>=1.30", "matplotlib>=3.7"]
+tests = ["pytest>=7", "openpyxl>=3.1"]
+
+[project.scripts]
+raman-qc = "raman_qc.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "raman_qc.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+raman_qc = ["modeles_entraines/*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

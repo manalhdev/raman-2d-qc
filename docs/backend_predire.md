@@ -1,0 +1,95 @@
+# Tâche 4 — Backend : `predire()` (Manal, 04/12)
+
+Branche : `backend-predire`. Tout ce qui suit est vérifiable en lançant `pytest` et `scripts/evaluer_predire.py`.
+
+## Ce que j'ai fait
+
+- **Package installable** `raman_qc` (`pip install -e .`), avec `pyproject.toml`.
+- **Format commun** `predire(spectre)` (détail plus bas), pour que chacun branche sa partie sans attendre les autres.
+- **Lecteur unique** `lire_spectre()` : RRUFF, Zenodo, `data/stage`, CSV/TXT (virgule, point-virgule, tabulation,
+  espaces, virgule décimale, avec ou sans en-tête), Excel, cartes à plusieurs colonnes, colonnes inversées.
+  Il renvoie toujours le même objet `Spectre` (x en cm⁻¹ croissant, y, laser si le fichier l'indique, avertissements).
+- **Code rangé en modules** dans `src/raman_qc/` : `lecture`, `pics`, `identification`, `couches`, `qualite`, `api`.
+  La règle de Samia est copiée telle quelle dans `regles.py` (et ses variables dans `variables.py`).
+- **Règle branchée de bout en bout**, et l'**hybride** règle + réseau (celui du rapport, p. 15). Le réseau tourne en
+  numpy à partir d'un petit fichier de poids (18 Ko) livré avec le package : pas besoin de torch pour prédire.
+- **Ligne de commande** : `python -m raman_qc predire fichier.txt` (ou `raman-qc predire …`, `--json`, `--methode`).
+- **39 tests pytest** (lecture des formats, résultats sur spectres de référence RRUFF et synthétiques, format de
+  sortie, ligne de commande). Ils passent aussi après une installation propre dans un environnement vierge.
+- **Démo** `streamlit run demo/app_predire.py` branchée sur `predire()` : on dépose un fichier (ou on choisit un
+  exemple RRUFF), elle affiche famille, matériau, couches, qui a décidé, qualité du carbone, avertissements et le
+  spectre avec les pics détectés. Utile pour la démo avec Mehdi.
+
+## Le format commun
+
+```python
+from raman_qc import predire
+r = predire("spectre.txt")        # chemin, fichier ouvert, octets, Spectre… ou predire(x, y)
+```
+
+| Clé | Contenu |
+|---|---|
+| `famille` | `TMD`, `carbone`, `h-BN`, `autre`, `substrat seul` ou `inconnu` |
+| `materiau` | `MoS2`, `WS2`, `MoSe2`, `WSe2`, `graphene`, `graphite`, `oxyde de graphene`, `h-BN` ou `inconnu` |
+| `couches` | `1L`, `2L`, `3-4L`, `>=2L`, `massif`, ou `None` si on ne peut pas conclure |
+| `qualite` | carbone : `{"verdict", "ID_IG", "largeur_G"}` ; sinon `None` |
+| `purete` | carbone : `{"verdict"}` (oxyde de graphène détecté ou `None`) ; sinon `None` |
+| `confiance` | probabilité du réseau quand c'est lui qui décide ; `None` quand c'est la règle |
+| `decision` | `regle` ou `reseau` |
+| `avis_reseau` | en mode hybride : ce que le réseau aurait répondu, et sa probabilité |
+| `methode` | `hybride` (par défaut) ou `regle` |
+| `pics` | liste de `{"position", "hauteur", "largeur"}` en cm⁻¹ |
+| `avertissements` | ex. laser différent de 532 nm, bande 2D non mesurée, famille ambiguë, mesure à côté du flocon |
+| `version` | version du package |
+
+Options : `methode="regle"`, `laser_nm=633`, `details=True` (ajoute le spectre préparé pour les graphiques).
+
+## Où chacun branche sa partie
+
+| Tâche | Fichier | Ce qu'il faut remplacer (sans changer la signature) |
+|---|---|---|
+| 1. Identification et couches | `couches.py` | `estimer_couches(famille, materiau, pics)` : ajouter le graphène (largeur 2D, I(2D)/I(G)) |
+| 2. Qualité et pureté | `qualite.py` | `mesurer_qualite(famille, pics)` et `mesurer_purete(famille, materiau)` |
+| 3. Robustesse et fiabilité | (aucun) | appeler `predire(x, y_degrade, methode=…)` ; pour l'ECE, utiliser `confiance` et `avis_reseau` |
+| 5. Analyse et modèle 2 | `variables.py`, `reseau.py` | nouvelles variables, puis `python -m raman_qc entrainer-reseau data/stage` |
+
+## Vérifications
+
+- **Reproduction exacte du rapport** (`python scripts/evaluer_predire.py data/stage resultats/hybride_par_spectre.csv`) :
+  1 386 spectres, 326 « substrat seul » écartés comme dans le rapport, **0 prédiction différente** de la règle du
+  rapport. Règle : 62,8 % par spectre, 94,6 % par échantillon, F1 macro 0,81 (identique à la page 15).
+- L'hybride donne ici 98,3 % par échantillon, mais **ce chiffre est optimiste** : le réseau livré est entraîné sur
+  tout `data/stage`. Le chiffre honnête reste 97,1 % (validation croisée) et 95,0 % sur une source jamais vue.
+
+## Remarques importantes
+
+1. **Bug corrigé dans le recalage sur le silicium.** La règle prenait n'importe quel petit pic de bruit entre 505 et
+   535 cm⁻¹ pour le silicium et décalait tout l'axe (jusqu'à ±15 cm⁻¹), même sans silicium. Dans `predire()`, le pic
+   doit maintenant dépasser 5 σ du bruit, comme les autres pics. Sur `data/stage`, ça ne change **aucune**
+   prédiction ; sur 100 spectres synthétiques bruités, le WSe₂ est reconnu 90 fois au lieu de 56 et le MoS₂ 97 fois
+   au lieu de 84. Je n'ai pas touché au script de Samia : **Samia : à reporter dans `regles_decision.py` si tu es d'accord.**
+2. **L'hybride se trompe sur le graphite.** Les deux graphites RRUFF R050503 et R090047 ne sont pas dans
+   `data/stage` (vrais tests) : la règle les reconnaît, l'hybride les classe en graphène (probabilité 1,00), parce
+   que le réseau n'a vu qu'un seul échantillon de graphite. Il faut plus de graphite à l'entraînement (données de
+   Mme Ayari lundi ?), ou ajouter le graphite à la liste des matériaux où la règle est prioritaire. Lien avec la
+   tâche 1 (seuil de la bande 2D).
+3. **La confiance n'est pas calibrée** : c'est la probabilité brute du réseau (tâche 3, ECE).
+4. **Le laser est inconnu pour la plupart des fichiers** : `predire()` le signale, car les seuils sont fixés pour 532 nm.
+5. Le MoS₂ RRUFF R060124 (pics décalés d'environ +6 cm⁻¹) reste « inconnu » pour la règle et part au réseau.
+
+## Prochaines étapes
+
+- Brancher les fonctions des tâches 1 et 2 dès qu'elles sont prêtes (le format ne change pas).
+- Réentraîner le réseau avec les données de Mme Ayari, puis refaire la validation par source.
+- Décider en équipe du point 2 (graphite) avant la démo.
+- Mettre à jour la démo et fusionner `backend-predire` dans `main` (pull request à relire).
+
+## Pour le rapport (proposition)
+
+> Nous avons regroupé tout le traitement dans un package Python installable, `raman_qc`, avec une fonction unique
+> `predire(spectre)` qui renvoie la famille, le matériau, le nombre de couches, la qualité du carbone, une confiance
+> et des avertissements. Un lecteur unique accepte les formats de toutes nos sources. Le package reproduit exactement
+> les résultats de la règle présentés plus haut (1 386 spectres, aucune différence) et il est couvert par 39 tests
+> automatiques. En le construisant, nous avons trouvé et corrigé un défaut du recalage sur le silicium, qui rendait
+> la règle sensible au bruit, et constaté que l'hybride confond le graphite avec le graphène sur deux spectres
+> jamais vus.
