@@ -1,0 +1,9 @@
+modele,jeu,RRUFF,Zenodo_15310029,Zenodo_15533400,Zenodo_15601462,Zenodo_18391896,Zenodo_18658130,Zenodo_19035615,Zenodo_21321257
+réseau 64-32,A tel quel,0.22,0.0,0.0,0.56,0.0,0.0,0.75,0.67
+réseau 64-32,"A, absences remplacées",0.33,0.0,0.0,0.44,0.22,0.33,0.75,1.0
+réseau 64-32,A sans fenêtre,0.56,0.0,1.0,0.39,0.5,0.67,0.67,1.0
+réseau 64-32,B (proposé),0.44,0.0,1.0,0.78,0.5,1.0,0.75,1.0
+gradient boosting,A tel quel,0.0,0.0,1.0,0.83,0.5,1.0,0.75,1.0
+gradient boosting,"A, absences remplacées",0.0,0.0,1.0,0.83,0.5,1.0,1.0,1.0
+gradient boosting,A sans fenêtre,1.0,0.67,1.0,0.67,0.5,1.0,1.0,1.0
+gradient boosting,B (proposé),1.0,0.0,1.0,0.67,0.5,1.0,0.75,1.0
