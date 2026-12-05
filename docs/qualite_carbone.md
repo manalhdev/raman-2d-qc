@@ -39,5 +39,8 @@ Les spectres simulés (v2/v3) ne sont pas utilisés : le calcul DFT ne donne pas
 | graphite | 22 | 0,07 | 0,8 | 2D en 2 composantes, peu défectueux |
 | oxyde de graphène | 53 | 1,3 | pas de 2D | stade 2 / très désordonné |
 
-Limites : laser non donné pour le graphène CVD et le capteur (532 nm supposé), peu de graphite et de GO,
-pas encore de spectres de graphène à défauts connus pour vérifier les formules.
+Laser du graphène CVD et du capteur : pas écrit dans les sources (seulement « WITec alpha300 R »). On l'a déduit des
+spectres : **532 nm** (D à ~1345 cm⁻¹, pas de l'axe en cm⁻¹ qui colle avec 514-532 nm, 2D à ~2666 cm⁻¹ = graphène
+neutre non contraint à 532 nm d'après Lee 2012, pic du Si à 519,3 cm⁻¹). 633 nm est exclu.
+
+Limites : peu de graphite et de GO, pas encore de spectres de graphène à défauts connus pour vérifier les formules.

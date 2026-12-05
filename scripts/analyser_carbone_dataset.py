@@ -116,7 +116,7 @@ def main():
             "pct_suspicion_PMMA": round(100 * d.suspicion_PMMA.mean(), 1) if len(d) else np.nan,
             "pct_2D_double": round(100 * (d.modele_zone2 == "2 composantes").mean(), 1) if len(d) else np.nan,
             "diagnostic_majoritaire": f"{diag.index[0]} ({100 * diag.iloc[0] / len(d):.0f} %)" if len(d) else "",
-            "laser": "532 nm" if tout.laser_connu.all() else "inconnu (532 nm supposé)",
+            "laser": "532 nm" if tout.laser_connu.all() else "532 nm (déduit, pas écrit dans la source)",
         })
     tab = pd.DataFrame(tab)
     tab.to_csv(sortie / "grandeurs_par_materiau.csv", index=False)
