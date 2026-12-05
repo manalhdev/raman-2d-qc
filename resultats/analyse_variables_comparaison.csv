@@ -1,0 +1,9 @@
+modele,jeu,n_variables,cv_par_echantillon,source_jamais_vue,source_jamais_vue_pire_graine,moyenne_des_sources,n_echantillons_testes
+réseau 64-32,A tel quel,24,0.964,0.035,0.027,0.274,220
+réseau 64-32,"A, absences remplacées",24,0.972,0.042,0.041,0.385,220
+réseau 64-32,A sans fenêtre,19,0.967,0.942,0.927,0.597,220
+réseau 64-32,B (proposé),15,0.953,0.955,0.95,0.684,220
+gradient boosting,A tel quel,24,0.988,0.95,0.95,0.635,220
+gradient boosting,"A, absences remplacées",24,0.988,0.955,0.955,0.667,220
+gradient boosting,A sans fenêtre,19,0.988,0.973,0.973,0.854,220
+gradient boosting,B (proposé),15,0.975,0.959,0.959,0.74,220

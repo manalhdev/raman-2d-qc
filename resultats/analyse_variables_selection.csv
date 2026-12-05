@@ -1,0 +1,29 @@
+variable,famille,dans_reseau_actuel,rang_importance_reseau,importance,AUC_source_MoS2,decision,raison
+tmd_mesuree,fenêtre de mesure,True,1.0,0.126,1.0,retirer,décrit la plage du spectromètre (à conserver uniquement pour les avertissements de predire())
+bande_d_mesuree,fenêtre de mesure,True,4.0,0.052,1.0,retirer,idem : fenêtre de mesure
+bande_g_mesuree,fenêtre de mesure,True,3.0,0.064,1.0,retirer,idem : fenêtre de mesure
+bande_2d_mesuree,fenêtre de mesure,True,2.0,0.072,,retirer,idem : fenêtre de mesure
+fraction_mesuree,fenêtre de mesure,True,14.0,0.017,1.0,retirer,idem : largeur de la plage mesurée
+pic_principal_hauteur,intensité brute,True,18.0,0.006,1.0,retirer,"intensité en unités arbitraires (temps d'intégration, puissance, détecteur)"
+tmd_hauteur,intensité brute,True,17.0,0.007,1.0,retirer,"intensité brute, idem"
+bande_d_hauteur,intensité brute,True,24.0,0.0,,retirer,"intensité brute, idem (l'information utile est dans ratio_d_g)"
+bande_g_hauteur,intensité brute,True,23.0,0.001,0.504,retirer,"intensité brute, idem"
+bande_2d_hauteur,intensité brute,True,22.0,0.001,,retirer,"intensité brute, idem (l'information utile est dans ratio_2d_g)"
+pic_principal_position,pic principal / nb de pics,True,7.0,0.042,0.788,retirer,le pic le plus haut peut être un artefact (traîne du silicium vers 550) ; déjà couvert par les zones
+pic_principal_largeur,pic principal / nb de pics,True,5.0,0.051,0.696,retirer,même raison que pic_principal_position
+n_pics_total,pic principal / nb de pics,True,19.0,0.006,0.775,retirer,dépend du bruit et de la plage mesurée
+tmd_position,position / écart,True,11.0,0.025,0.779,garder,physique ; sensible au calibrage de l'axe (à tester par des décalages simulés)
+tmd_largeur,largeur,True,16.0,0.015,0.96,garder (à surveiller),"physique, mais dépend aussi de la résolution de l'appareil (AUC source élevée)"
+tmd_ecart_2pics,position / écart,True,20.0,0.006,0.501,garder,physique et insensible à un décalage de l'axe (couches du MoS₂)
+bande_d_position,position / écart,True,10.0,0.031,,garder,"physique (D du carbone, pic du h-BN) ; bouge avec le laser"
+bande_d_largeur,largeur,True,15.0,0.015,,garder,"physique (h-BN fin, D large si désordre)"
+bande_g_position,position / écart,True,12.0,0.023,0.504,garder,"physique (dopage, contrainte, oxyde)"
+bande_g_largeur,largeur,True,13.0,0.021,0.504,garder,physique (oxyde de graphène : G large)
+bande_2d_position,position / écart,True,9.0,0.033,,garder,physique ; bouge avec le laser
+bande_2d_largeur,largeur,True,6.0,0.044,,garder,physique (nombre de couches du graphène)
+ratio_2d_g,rapport / intensité relative,True,8.0,0.039,,garder,"rapport interne au spectre, comparable d'un appareil à l'autre ; dépend du laser"
+ratio_d_g,rapport / intensité relative,True,21.0,0.004,,garder,rapport interne au spectre (densité de défauts)
+tmd_pic_trouve,indicateur « pic trouvé »,False,,,,ajouter,"dit si le pic existe, au lieu de coder l'absence par −1"
+bande_d_pic_trouve,indicateur « pic trouvé »,False,,,,ajouter,idem
+bande_g_pic_trouve,indicateur « pic trouvé »,False,,,0.504,ajouter,idem
+bande_2d_pic_trouve,indicateur « pic trouvé »,False,,,,ajouter,idem
