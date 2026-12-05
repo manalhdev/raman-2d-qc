@@ -18,6 +18,8 @@ couches        nombre de couches (règle ; à compléter par la tâche 1)
 qualite        qualité et pureté du carbone (règle ; à compléter par la tâche 2)
 reseau         entraînement du réseau et export des poids (torch)
 api            predire(), format commun de sortie
+degradations   dégradations contrôlées d'un spectre (bruit, décalage, intensité, fond,
+               élargissement), pour les bancs de robustesse de la tâche 3
 
 Modules des modèles appris sur le simulé (inchangés) : donnees, pretraitement, features, modeles,
 evaluation, pipeline.
