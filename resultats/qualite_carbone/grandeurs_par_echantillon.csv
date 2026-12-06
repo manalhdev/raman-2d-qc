@@ -1,0 +1,17 @@
+materiau,echantillon,n,POS_G,FWHM_G,ID_IG,I2D_IG,POS_2D,FWHM_2D,ID_IDp
+graphite,R050503,1,1581.454,26.351,0.0,0.768,2715.614,52.485,
+graphite,R090047,1,1581.295,28.502,0.0,0.821,2714.983,54.223,
+graphite,R120025,1,1581.292,18.298,0.409,1.339,2709.219,46.502,1.002
+graphite,graphite_poudre,1,1581.731,17.261,0.143,0.335,2713.442,57.635,6.422
+graphène (capteur),capteur_ACS_Omega,5,1588.204,31.142,0.164,1.969,2681.685,40.769,
+graphène CVD (barres de Hall),Hall_20230215,200,1580.688,20.706,0.0,1.981,2664.71,35.353,
+graphène CVD (barres de Hall),Hall_20230221,42,1579.407,22.527,0.167,1.569,2665.215,36.275,1.841
+graphène CVD (barres de Hall),Hall_20230223,43,1581.413,22.195,0.0,1.137,2667.032,35.386,
+graphène CVD (barres de Hall),Hall_20230327,29,1583.077,24.838,0.221,1.163,2670.953,36.502,2.806
+graphène CVD (barres de Hall),Hall_20240306,39,1585.4,14.826,0.0,1.554,2677.017,28.823,
+graphène CVD (barres de Hall),Hall_20250410,1,1590.252,17.375,0.169,1.361,2691.669,31.105,1.189
+oxyde de graphène,GO_niveau_2,1,1575.871,55.221,1.192,,,,
+oxyde de graphène,GO_niveau_2.5,1,1576.466,52.931,1.415,,,,
+oxyde de graphène,GO_niveau_3,1,1583.57,44.232,1.492,,,,
+oxyde de graphène,GO_niveau_4,1,1582.835,51.893,1.261,,,,
+oxyde de graphène,GO_niveau_5,1,1579.362,52.972,1.12,,,,
