@@ -29,14 +29,19 @@ def _nombre(v, n=3):
     return None if not np.isfinite(v) else round(v, n)
 
 
-def ajuster_carbone(x, y, laser_nm=None) -> dict | None:
-    """Ajustement de Tasnim ; None si les zones D-G ou 2D ne sont pas mesurées."""
+def ajuster_carbone(x, y, laser_nm=None, materiau=None, decalage=0.0) -> dict | None:
+    """Ajustement de Tasnim sur l'axe recalé sur le silicium ; None si l'ajustement échoue.
+
+    ``materiau`` (graphene / graphite) choisit la bonne formule : distance entre défauts pour le
+    graphène, taille des cristallites pour le graphite. Laser inconnu : 532 nm.
+    """
     from .ajustement_carbone import ajuster_spectre
-    x, y = np.asarray(x, float), np.asarray(y, float)
+    x, y = np.asarray(x, float) + float(decalage), np.asarray(y, float)
+    mat = materiau if materiau in ("graphene", "graphite") else None
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
-            return ajuster_spectre(x, y, laser_nm or LASER_DEFAUT)
+            return ajuster_spectre(x, y, laser_nm or LASER_DEFAUT, materiau=mat)
         except Exception:
             return None
 

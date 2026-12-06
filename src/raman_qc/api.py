@@ -34,6 +34,10 @@ from .lecture import Spectre, lire_spectre
 from .pics import preparer
 from .qualite import ajuster_carbone, mesurer_purete, mesurer_qualite
 
+# Sur data/stage, les vrais décalages silicium valent 0,7 à 3,7 cm⁻¹ ; au-delà (8,7 et 12,7 cm⁻¹ sur deux
+# spectres de carbone sans silicium visible), le « pic du silicium » est du bruit et décalerait le G.
+DECALAGE_MAX_AJUSTEMENT = 5.0
+
 __all__ = ["predire", "METHODES"]
 
 METHODES = ("hybride", "regle")
@@ -111,7 +115,11 @@ def predire(source, y=None, *, methode: str = "hybride", laser_nm: float | None 
                 confiance = round(float(p.max()), 3)
 
     famille = FAMILLE_DE.get(materiau, regle["famille"])
-    ajust = ajuster_carbone(sp.x, sp.y, laser) if famille == "carbone" else None
+    # l'ajustement est fait sur l'axe recalé, sauf si le décalage est trop grand pour être réaliste
+    recalage_fiable = abs(prep.decalage_silicium) <= DECALAGE_MAX_AJUSTEMENT
+    ajust = (ajuster_carbone(sp.x, sp.y, laser, materiau,
+                             prep.decalage_silicium if recalage_fiable else 0.0)
+             if famille == "carbone" else None)
     res.update(famille=famille, materiau=materiau, decision=decision, confiance=confiance,
                couches=estimer_couches(famille, materiau, prep.pics, ajust),
                qualite=mesurer_qualite(famille, prep.pics, ajust, materiau),
@@ -128,6 +136,15 @@ def predire(source, y=None, *, methode: str = "hybride", laser_nm: float | None 
         avert.append(f"laser à {laser:.0f} nm : les seuils de la règle sont fixés pour 532 nm")
     if laser is None:
         avert.append("longueur d'onde du laser inconnue : seuils de la règle prévus pour 532 nm")
+    if famille == "carbone" and ajust is not None and not recalage_fiable:
+        avert.append(f"décalage silicium de {prep.decalage_silicium:+.1f} cm⁻¹ peu réaliste : "
+                     "l'ajustement du carbone est fait sur l'axe d'origine")
+    if famille == "carbone" and ajust is None:
+        avert.append("ajustement des pics D, G, 2D impossible : qualité estimée par la règle")
+    q = res.get("qualite") or {}
+    if laser is None and (q.get("distance_defauts_nm") is not None or q.get("taille_cristallites_nm") is not None):
+        avert.append("laser inconnu : distance entre défauts et taille des cristallites calculées pour "
+                     "532 nm (elles varient en λ⁴, à refaire avec la vraie longueur d'onde)")
     if abs(prep.decalage_silicium) > 0.5:
         avert.append(f"axe recalé de {prep.decalage_silicium:+.1f} cm⁻¹ sur le pic du silicium")
     if decision == "reseau" and confiance is not None and confiance < 0.9:

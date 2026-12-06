@@ -108,3 +108,22 @@ Options : `methode="regle"`, `laser_nm=633`, `details=True` (ajoute le spectre p
 - 59 tests passent ; la reproduction de la règle du rapport est toujours exacte (0 différence sur 1 386 spectres).
 - Constat : sur un graphène synthétique avec une bande 2D de 40 cm⁻¹, la règle répond « graphite » alors que
   l'ajustement voit une monocouche. C'est encore le seuil de 40 cm⁻¹ de la règle (tâche 1).
+
+## Mise à jour du 06/12 (suite) : remarques de Tasnim sur la PR #14 (v0.5.1)
+
+- `ajustement_carbone.py` est maintenant la copie exacte du script corrigé de Tasnim (PR #13) : LD seulement
+  pour le graphène, La seulement pour le graphite, Eckmann « hors plage » sous 3, colonnes vides sans G.
+  `predire()` lui passe le matériau trouvé (graphène ou graphite). Le test `tests/test_ajustement_carbone.py`
+  vérifie que la copie et le script restent identiques (même code et mêmes sorties).
+- L'ajustement est fait sur l'axe recalé sur le silicium. Exception : sur data/stage, les vrais décalages
+  valent 0,7 à 3,7 cm⁻¹ ; deux spectres de carbone sans silicium visible donnent 8,7 et 12,7 cm⁻¹ (RRUFF
+  R120025), ce qui pousserait le G à 1 592-1 594 cm⁻¹. Au-delà de 5 cm⁻¹, l'ajustement garde donc l'axe
+  d'origine et un avertissement le signale. La règle, elle, n'a pas changé (reproduction du rapport intacte).
+  À voir en tâche 1 : le recalage strict prend encore du bruit pour le pic du silicium sur ces 2 spectres.
+- Nouveaux avertissements : laser inconnu alors qu'une distance entre défauts ou une taille de cristallites est
+  donnée (calculées pour 532 nm, elles varient en λ⁴) ; ajustement impossible (repli sur la règle).
+- Changement de verdict de qualité par rapport à l'ancienne règle, sur les 299 spectres de data/stage pris pour
+  du graphène et ajustés : 95 changent. 58 passent de « bonne » à « défauts modérés », 32 font l'inverse (D sous
+  le bruit pour le fit), 3 passent en « très désordonné » et 2 n'ont plus de verdict. Le fit mesure le D au lieu
+  de lire la hauteur du point le plus haut, d'où ces écarts.
+- 66 tests passent ; identification inchangée sur data/stage (règle 94,6 % par échantillon, F1 0,81).

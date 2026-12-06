@@ -134,3 +134,32 @@ def test_methode_inconnue(synthetique):
 def test_poids_absents_repli_sur_la_regle(synthetique, tmp_path):
     r = predire(*synthetique(MOS2_1L), poids_reseau=tmp_path / "absent.npz")
     assert r["methode"] == "regle" and any("poids" in a for a in r["avertissements"])
+
+
+def test_laser_inconnu_signale_pour_ld(synthetique):
+    """Sans longueur d'onde, LD est calculée pour 532 nm : il faut le dire."""
+    r = predire(*synthetique([(1350, 30, 0.6), (1585, 25, 1.0), (2685, 32, 2.0)]), methode="regle")
+    assert r["qualite"]["distance_defauts_nm"] is not None
+    assert any("calculées pour 532 nm" in a for a in r["avertissements"])
+    r = predire(*synthetique([(1350, 30, 0.6), (1585, 25, 1.0), (2685, 32, 2.0)]), methode="regle", laser_nm=532)
+    assert not any("calculées pour 532 nm" in a for a in r["avertissements"])
+
+
+def test_echec_ajustement_signale(synthetique, monkeypatch):
+    """Si l'ajustement plante, on revient à la règle et on le signale."""
+    import raman_qc.ajustement_carbone as ac
+
+    def plante(*a, **k):
+        raise RuntimeError("fit impossible")
+
+    monkeypatch.setattr(ac, "ajuster_spectre", plante)
+    r = predire(*synthetique(GRAPHENE), methode="regle")
+    assert r["qualite"]["methode"] == "regle"
+    assert any("ajustement des pics" in a for a in r["avertissements"])
+
+
+def test_decalage_silicium_irrealiste_non_applique(rruff):
+    """R120025 n'a pas de silicium : le faux recalage (+12,7) ne doit pas décaler le G de l'ajustement."""
+    r = predire(rruff / "R120025_graphite_532nm_raw.txt", methode="regle")
+    assert r["qualite"]["position_G"] == pytest.approx(1581.3, abs=0.5)
+    assert any("peu réaliste" in a for a in r["avertissements"])
