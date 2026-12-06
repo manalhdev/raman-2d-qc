@@ -78,7 +78,7 @@ def main():
     res, fits = [], {}
     for _, r in liste.iterrows():
         x, y = lire_spectre(r.fichier)
-        f = ajuster_spectre(x, y, r.laser_nm)
+        f = ajuster_spectre(x, y, r.laser_nm, materiau=r.materiau)
         fits[r.spectre_id] = f
         ligne = {k: v for k, v in r.items() if k != "fichier"}
         ligne.update({k: v for k, v in f.items() if not k.startswith("_")})

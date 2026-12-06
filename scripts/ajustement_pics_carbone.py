@@ -29,7 +29,6 @@ import warnings
 import numpy as np
 from scipy.optimize import curve_fit
 
-warnings.filterwarnings("ignore")
 
 
 # ---------------------------------------------------------------- formes de raies
@@ -107,7 +106,10 @@ def _ajuster_zone(x, y, pics):
         bas += [0, cmin, wmin]
         haut += [2 * hmax, cmax, wmax]
     try:
-        p, _ = curve_fit(modele, x, y, p0=p0, bounds=(bas, haut), maxfev=20000)
+        # on coupe les avertissements seulement pendant le fit (pas dans tout le programme)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            p, _ = curve_fit(modele, x, y, p0=p0, bounds=(bas, haut), maxfev=20000)
     except Exception:
         return None
     resid = y - modele(x, *p)
@@ -171,12 +173,19 @@ def type_defaut_eckmann(id_idp):
         return "sp3 (~13)"
     if id_idp >= 5:
         return "lacunes (~7)"
-    return "joints de grains / bords (~3,5)"
+    if id_idp >= 3:
+        return "joints de grains / bords (~3,5)"
+    # sous ~3 on sort de la plage d'Eckmann : le D' est sûrement surestimé (collé au G)
+    return "hors plage (D' probablement surestimé)"
 
 
 # ---------------------------------------------------------------- fonction principale
-def ajuster_spectre(x, y, laser_nm=532.0):
-    """Ajuste D, G, D', 2D (+ D'', D* si besoin). Renvoie un dict de grandeurs + les fits (clé '_fits')."""
+def ajuster_spectre(x, y, laser_nm=532.0, materiau=None):
+    """Ajuste D, G, D', 2D (+ D'', D* si besoin). Renvoie un dict de grandeurs + les fits (clé '_fits').
+
+    materiau : "graphène" ou "graphite" si on le connaît. Sert à choisir la bonne formule :
+    L_D (distance entre défauts) pour le graphène, L_a (taille des cristallites) pour le graphite.
+    Si None, on décide avec la forme du 2D (2 composantes = graphite / multicouche)."""
     x = np.asarray(x, float)
     y = np.asarray(y, float)
     ordre = np.argsort(x)
@@ -265,10 +274,15 @@ def ajuster_spectre(x, y, laser_nm=532.0):
 
     # ---- grandeurs dérivées (seulement dans leur domaine de validité)
     stade1 = ok("G") and res["FWHM_G"] < 30 and res["modele_zone1"] == "graphène"
-    res["LD_nm"] = LD_cancado2011(res["ID_IG"], laser_nm) if stade1 and res["ID_IG"] > 0 else np.nan
+    if materiau is not None:
+        type_graphite = "graphite" in materiau.lower()
+    else:
+        type_graphite = res["modele_zone2"] == "2 composantes"
+    calc = stade1 and ok("D") and res["ID_IG"] > 0
+    res["LD_nm"] = LD_cancado2011(res["ID_IG"], laser_nm) if calc and not type_graphite else np.nan
     if not np.isnan(res["LD_nm"]) and res["LD_nm"] < 10:
         res["LD_nm"] = np.nan  # hors domaine de validité de la formule
-    res["La_nm"] = La_cancado2006(res["ID_IG"], laser_nm) if stade1 and res["ID_IG"] > 0 else np.nan
+    res["La_nm"] = La_cancado2006(res["ID_IG"], laser_nm) if calc and type_graphite else np.nan
     # Eckmann 2012 n'est valable qu'au stade 1 (faible densité de défauts)
     res["ID_IDp"] = res["ID_IDp_brut"] if stade1 and res["ID_IG"] < 3 else np.nan
     res["type_defaut_Eckmann"] = type_defaut_eckmann(res["ID_IDp"])
@@ -277,6 +291,12 @@ def ajuster_spectre(x, y, laser_nm=532.0):
     res["suspicion_PMMA"] = bool(ok("G") and res.get("D+D'_detecte", False) and res["ID_IG"] < 0.3
                                  and 2920 <= res.get("POS_D+D'", 0) <= 2975)
     res["diagnostic"] = diagnostic(res)
+    if not ok("G"):
+        for k in list(res):
+            if k.startswith(("POS_", "FWHM_", "H_", "AIRE_")) or k in ("ID_IG", "AD_AG", "I2D_IG", "ID_IDp",
+                                                                      "ID_IDp_brut", "LD_nm", "La_nm"):
+                res[k] = np.nan
+        res["type_defaut_Eckmann"] = ""
     res["_fits"] = fits
     return res
 
