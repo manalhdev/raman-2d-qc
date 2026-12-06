@@ -25,7 +25,7 @@ degradations   dégradations contrôlées d'un spectre (bruit, décalage, intens
 Modules des modèles appris sur le simulé (inchangés) : donnees, pretraitement, features, modeles,
 evaluation, pipeline.
 """
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 from .api import predire  # noqa: E402
 from .lecture import Spectre, lire_spectre  # noqa: E402
