@@ -54,8 +54,20 @@ c4.metric("Décidé par", "le réseau" if r["decision"] == "reseau" else "la rè
 
 if r["qualite"]:
     q = r["qualite"]
-    st.write(f"**Qualité du carbone :** {q['verdict']} — I(D)/I(G) = {q['ID_IG'] if q['ID_IG'] is not None else '—'}, "
-             f"largeur du pic G = {q['largeur_G']} cm⁻¹")
+    f = lambda v, u="": "—" if v is None else f"{v}{u}"
+    st.subheader("Qualité du carbone")
+    st.write(f"**{q.get('diagnostic') or q['verdict']}**"
+             + (f" · pureté : {r['purete']['verdict']}" if r["purete"] and r["purete"]["verdict"] else ""))
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("I(D)/I(G)", f(q["ID_IG"]), help="proche de 0 : peu de défauts")
+    k2.metric("Largeur du G", f(q["largeur_G"], " cm⁻¹"), help="> 30 cm⁻¹ : très désordonné")
+    k3.metric("I(2D)/I(G)", f(q.get("I2D_IG")), help="≈ 2 avec un 2D fin : monocouche")
+    if "taille_cristallites_nm" in q:
+        k4.metric("Taille des cristallites", f(q["taille_cristallites_nm"], " nm"), help="Cançado 2006")
+    else:
+        k4.metric("Distance entre défauts", f(q.get("distance_defauts_nm"), " nm"), help="Cançado 2011, stade 1")
+    if q.get("type_defaut"):
+        st.caption(f"Type de défaut dominant (Eckmann 2012) : {q['type_defaut']}")
 for a in r["avertissements"]:
     st.warning(a)
 
@@ -77,5 +89,11 @@ for ax in (ax1, ax2):
 fig.tight_layout()
 st.pyplot(fig)
 
+if "ajustement_carbone" in r and r["ajustement_carbone"].get("_fits"):
+    from raman_qc.ajustement_carbone import tracer_ajustement
+    fig2, axes = plt.subplots(1, 2, figsize=(12, 3.6), gridspec_kw={"width_ratios": [1.6, 1]})
+    tracer_ajustement(r["ajustement_carbone"], titre="Ajustement des pics D, G, D′ et 2D", ax=axes)
+    st.pyplot(fig2)
+
 with st.expander("Résultat complet (format predire)"):
-    st.json({k: v for k, v in r.items() if k != "spectre"})
+    st.json({k: v for k, v in r.items() if k not in ("spectre", "ajustement_carbone")})

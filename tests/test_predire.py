@@ -38,14 +38,42 @@ def test_mos2_monocouche(synthetique, methode):
 @pytest.mark.parametrize("methode", METHODES)
 def test_graphene(synthetique, methode):
     r = predire(*synthetique(GRAPHENE), methode=methode)
-    assert (r["famille"], r["materiau"]) == ("carbone", "graphene")
-    assert r["qualite"]["verdict"] == "bonne" and r["qualite"]["largeur_G"] == pytest.approx(15, abs=2)
+    assert (r["famille"], r["materiau"], r["couches"]) == ("carbone", "graphene", "1L")
+    q = r["qualite"]
+    assert q["methode"] == "ajustement" and q["verdict"] == "bonne"
+    assert q["largeur_G"] == pytest.approx(15, abs=1) and q["I2D_IG"] == pytest.approx(2.5, abs=0.2)
+    assert r["purete"] == {"verdict": "aucune impurete detectee"}
 
 
 def test_carbone_avec_defauts(synthetique):
-    r = predire(*synthetique([(1350, 30, 0.6), (1585, 25, 1.0), (2685, 40, 0.8)]), methode="regle")
-    assert r["famille"] == "carbone"
-    assert r["qualite"]["verdict"] == "defauts moderes" and r["qualite"]["ID_IG"] == pytest.approx(0.6, abs=0.05)
+    r = predire(*synthetique([(1350, 30, 0.6), (1585, 25, 1.0), (2685, 32, 2.0)]), methode="regle")
+    q = r["qualite"]
+    assert (r["materiau"], r["couches"]) == ("graphene", "1L") and q["verdict"] == "defauts moderes"
+    assert q["ID_IG"] == pytest.approx(0.6, abs=0.03) and q["largeur_G"] == pytest.approx(25, abs=1.5)
+    assert q["distance_defauts_nm"] == pytest.approx((1.8e-9 * 532 ** 4 / q["ID_IG"]) ** 0.5, rel=0.01)
+
+
+def test_carbone_tres_desordonne(synthetique):
+    """D très large et haut, G large, pas de 2D : profil d'un oxyde de graphène."""
+    r = predire(*synthetique([(1345, 120, 1.2), (1590, 60, 1.0)]), methode="regle")
+    assert r["famille"] == "carbone" and r["qualite"]["verdict"] == "tres desordonne"
+    assert r["purete"]["verdict"] in ("oxyde de graphene", "carbone tres desordonne (oxyde ou amorphe)")
+
+
+def test_graphite_rruff_qualite(rruff):
+    """Mêmes valeurs que le tableau de Tasnim (PR #13) pour RRUFF R120025."""
+    r = predire(rruff / "R120025_graphite_532nm_raw.txt", methode="regle")
+    q = r["qualite"]
+    assert r["couches"] == "massif"
+    assert q["ID_IG"] == pytest.approx(0.409, abs=0.005) and q["largeur_G"] == pytest.approx(18.3, abs=0.2)
+    assert q["taille_cristallites_nm"] == pytest.approx(47.0, abs=0.5) and "distance_defauts_nm" not in q
+
+
+def test_graphene_a_bande_2d_de_graphite_signale(rruff):
+    r = predire(rruff / "R050503_graphite_532nm_raw.txt", methode="hybride")
+    if r["materiau"] == "graphene":  # l'hybride se trompe ici (voir docs/backend_predire.md)
+        assert any("plusieurs couches" in a for a in r["avertissements"])
+    assert r["couches"] in (">=2L", "massif")
 
 
 @pytest.mark.parametrize("methode", METHODES)

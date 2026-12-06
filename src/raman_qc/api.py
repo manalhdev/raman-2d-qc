@@ -6,8 +6,9 @@ Format commun fixé pour toute l'équipe (tâche 4) :
       "famille":   "TMD" | "carbone" | "h-BN" | "autre" | "substrat seul" | "inconnu",
       "materiau":  "MoS2" | "WS2" | "MoSe2" | "WSe2" | "graphene" | "graphite" | "oxyde de graphene" | "h-BN" | "inconnu",
       "couches":   "1L" | "2L" | "3-4L" | ">=2L" | "massif" | None,
-      "qualite":   {"verdict", "ID_IG", "largeur_G"} pour le carbone, sinon None,
-      "purete":    {"verdict"} pour le carbone, sinon None,
+      "qualite":   carbone : {"verdict", "diagnostic", "ID_IG", "largeur_G", "I2D_IG", "type_defaut",
+                   "distance_defauts_nm" (graphène) ou "taille_cristallites_nm" (graphite), …}, sinon None,
+      "purete":    carbone : {"verdict"} (oxyde, carbone très désordonné, résidus de PMMA, aucune impureté), sinon None,
       "confiance": probabilité du réseau pour le matériau retenu (0 à 1) quand c'est le réseau qui décide,
                    None quand c'est la règle (la règle ne donne pas de probabilité),
       "decision":  "regle" | "reseau",
@@ -31,7 +32,7 @@ from .couches import estimer_couches
 from .identification import FAMILLE_DE, Reseau, combiner, identifier_par_regle, variables_reseau
 from .lecture import Spectre, lire_spectre
 from .pics import preparer
-from .qualite import mesurer_purete, mesurer_qualite
+from .qualite import ajuster_carbone, mesurer_purete, mesurer_qualite
 
 __all__ = ["predire", "METHODES"]
 
@@ -110,10 +111,13 @@ def predire(source, y=None, *, methode: str = "hybride", laser_nm: float | None 
                 confiance = round(float(p.max()), 3)
 
     famille = FAMILLE_DE.get(materiau, regle["famille"])
+    ajust = ajuster_carbone(sp.x, sp.y, laser) if famille == "carbone" else None
     res.update(famille=famille, materiau=materiau, decision=decision, confiance=confiance,
-               couches=estimer_couches(famille, materiau, prep.pics),
-               qualite=mesurer_qualite(famille, prep.pics),
-               purete=mesurer_purete(famille, materiau))
+               couches=estimer_couches(famille, materiau, prep.pics, ajust),
+               qualite=mesurer_qualite(famille, prep.pics, ajust, materiau),
+               purete=mesurer_purete(famille, materiau, ajust))
+    if details and ajust is not None:
+        res["ajustement_carbone"] = ajust            # pour tracer_ajustement() dans la démo
 
     # avertissements utiles à la lecture du résultat
     if regle["ambigu"]:
@@ -128,6 +132,8 @@ def predire(source, y=None, *, methode: str = "hybride", laser_nm: float | None 
         avert.append(f"axe recalé de {prep.decalage_silicium:+.1f} cm⁻¹ sur le pic du silicium")
     if decision == "reseau" and confiance is not None and confiance < 0.9:
         avert.append("le réseau a décidé parce que la règle ne répondait pas, avec une confiance faible")
+    if materiau == "graphene" and res["couches"] == ">=2L":
+        avert.append("la bande 2D a la forme de plusieurs couches : vérifier qu'il ne s'agit pas de graphite")
     if decision == "regle" and res["avis_reseau"] and res["avis_reseau"]["materiau"] != materiau:
         avert.append(f"le réseau proposait {res['avis_reseau']['materiau']} "
                      f"(probabilité {res['avis_reseau']['probabilite']:.2f}) : la règle a été retenue")

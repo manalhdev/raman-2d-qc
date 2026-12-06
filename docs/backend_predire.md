@@ -32,8 +32,8 @@ r = predire("spectre.txt")        # chemin, fichier ouvert, octets, Spectre… o
 | `famille` | `TMD`, `carbone`, `h-BN`, `autre`, `substrat seul` ou `inconnu` |
 | `materiau` | `MoS2`, `WS2`, `MoSe2`, `WSe2`, `graphene`, `graphite`, `oxyde de graphene`, `h-BN` ou `inconnu` |
 | `couches` | `1L`, `2L`, `3-4L`, `>=2L`, `massif`, ou `None` si on ne peut pas conclure |
-| `qualite` | carbone : `{"verdict", "ID_IG", "largeur_G"}` ; sinon `None` |
-| `purete` | carbone : `{"verdict"}` (oxyde de graphène détecté ou `None`) ; sinon `None` |
+| `qualite` | carbone : `verdict` (`bonne`, `defauts moderes`, `tres desordonne`), `diagnostic`, `ID_IG`, `largeur_G`, `position_G`, `I2D_IG`, `largeur_2D`, `type_defaut`, et `distance_defauts_nm` (graphène) ou `taille_cristallites_nm` (graphite) ; sinon `None` |
+| `purete` | carbone : `{"verdict"}` : `oxyde de graphene`, `carbone tres desordonne (oxyde ou amorphe)`, `residus de PMMA suspectes` ou `aucune impurete detectee` ; sinon `None` |
 | `confiance` | probabilité du réseau quand c'est lui qui décide ; `None` quand c'est la règle |
 | `decision` | `regle` ou `reseau` |
 | `avis_reseau` | en mode hybride : ce que le réseau aurait répondu, et sa probabilité |
@@ -49,7 +49,7 @@ Options : `methode="regle"`, `laser_nm=633`, `details=True` (ajoute le spectre p
 | Tâche | Fichier | Ce qu'il faut remplacer (sans changer la signature) |
 |---|---|---|
 | 1. Identification et couches | `couches.py` | `estimer_couches(famille, materiau, pics)` : ajouter le graphène (largeur 2D, I(2D)/I(G)) |
-| 2. Qualité et pureté | `qualite.py` | `mesurer_qualite(famille, pics)` et `mesurer_purete(famille, materiau)` |
+| 2. Qualité et pureté | `ajustement_carbone.py` | **branchée le 06/12** : l'ajustement de Tasnim est appelé par `qualite.py` ; modifier d'abord `scripts/ajustement_pics_carbone.py` puis recopier |
 | 3. Robustesse et fiabilité | (aucun) | appeler `predire(x, y_degrade, methode=…)` ; pour l'ECE, utiliser `confiance` et `avis_reseau` |
 | 5. Analyse et modèle 2 | `variables.py`, `reseau.py` | nouvelles variables, puis `python -m raman_qc entrainer-reseau data/stage` |
 
@@ -93,3 +93,18 @@ Options : `methode="regle"`, `laser_nm=633`, `details=True` (ajoute le spectre p
 > automatiques. En le construisant, nous avons trouvé et corrigé un défaut du recalage sur le silicium, qui rendait
 > la règle sensible au bruit, et constaté que l'hybride confond le graphite avec le graphène sur deux spectres
 > jamais vus.
+
+## Mise à jour du 06/12 : qualité du carbone branchée (v0.5.0)
+
+- L'ajustement lorentzien de Tasnim (PR #13) est copié dans `src/raman_qc/ajustement_carbone.py` et appelé par
+  `predire()` pour tout spectre de carbone : verdict, I(D)/I(G), largeur et position du G, I(2D)/I(G), type de
+  défaut (Eckmann), distance entre défauts pour le graphène et taille des cristallites pour le graphite.
+  Mêmes valeurs que son tableau (ex. RRUFF R120025 : I(D)/I(G) = 0,409, largeur du G = 18,3 cm⁻¹).
+- Pureté : oxyde de graphène, carbone très désordonné, résidus de PMMA suspectés ou aucune impureté détectée.
+- Couches du graphène : d'après la forme de la bande 2D (1L ou >=2L) ; graphite = « massif ».
+- Nouvel avertissement quand le matériau annoncé est le graphène mais que la bande 2D a la forme de plusieurs
+  couches : il se déclenche sur les deux graphites RRUFF que l'hybride prend pour du graphène.
+- Démo : métriques de qualité et figure de l'ajustement pour les spectres de carbone.
+- 59 tests passent ; la reproduction de la règle du rapport est toujours exacte (0 différence sur 1 386 spectres).
+- Constat : sur un graphène synthétique avec une bande 2D de 40 cm⁻¹, la règle répond « graphite » alors que
+  l'ajustement voit une monocouche. C'est encore le seuil de 40 cm⁻¹ de la règle (tâche 1).

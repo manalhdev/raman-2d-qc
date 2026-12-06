@@ -15,7 +15,8 @@ regles         règle de décision experte (Samia), copie conforme du script d'o
 variables      variables physiques pour le réseau (Samia)
 identification famille et matériau : règle, réseau (numpy) et hybride
 couches        nombre de couches (règle ; à compléter par la tâche 1)
-qualite        qualité et pureté du carbone (règle ; à compléter par la tâche 2)
+qualite        qualité et pureté du carbone (ajustement de Tasnim, repli sur la règle)
+ajustement_carbone  ajustement lorentzien D, G, D′, 2D (Tasnim, PR #13)
 reseau         entraînement du réseau et export des poids (torch)
 api            predire(), format commun de sortie
 degradations   dégradations contrôlées d'un spectre (bruit, décalage, intensité, fond,
@@ -24,7 +25,7 @@ degradations   dégradations contrôlées d'un spectre (bruit, décalage, intens
 Modules des modèles appris sur le simulé (inchangés) : donnees, pretraitement, features, modeles,
 evaluation, pipeline.
 """
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 from .api import predire  # noqa: E402
 from .lecture import Spectre, lire_spectre  # noqa: E402
