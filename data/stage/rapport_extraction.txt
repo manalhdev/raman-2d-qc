@@ -171,10 +171,35 @@ carbone oxyde de graphene Mendeley_n4nts7hvvx_v2         5             5
 --- Ajout 2026-12 : 4 nouvelles sources externes (scripts/ajouter_sources_externes_2026-12.py) ---
 
 Zenodo_10008276 (VAMAS/TWA41, comparaison interlabo graphene CVD, Turner et al.) :
-  1867 fichiers dans le zip officiel, repartis sur 12 echantillons/labos ; seuls 2
-  (Sample 9, Sample 10) contenaient des spectres bruts .txt exploitables (les 10
+  1867 fichiers dans le zip officiel, repartis sur 12 echantillons/labos. Premiere passe :
+  seuls 2 (Sample 9, Sample 10) contenaient des spectres bruts .txt exploitables (les 10
   autres : uniquement pics ajustes csv/xlsx ou images) -> 1464 spectres retenus sur 1488 .txt.
   Couches/substrat non confirmes depuis l'article, laisses a "inconnu".
+
+  Deuxieme passe (scripts/depiler_cartes_vamas_2026-12.py) : chaque labo a en fait soumis
+  un format different, pas toujours de simples .txt. 4 formats supplementaires identifies
+  et depiles :
+    - Sample 1, 12, 14, 15, 16(cartes brutes) : cartographies Raman hyperspectrales
+      (une ligne = axe des nombres d'onde, chaque ligne suivante = un pixel de la carte,
+      jusqu'a ~2350 pixels/fichier). Sous-echantillonnees a ~20 pixels/carte (stride fixe)
+      pour eviter des milliers de spectres quasi-identiques (pixels voisins tres correles)
+      qui auraient ecrase le reste du dataset. 1012 spectres retenus.
+    - Sample 17 : chaque fichier concatene les spectres de tous les pixels les uns apres
+      les autres en 2 colonnes (wave, intensity), sans separateur ; un nouveau bloc est
+      detecte quand le nombre d'onde "rebondit" vers le haut au lieu de redescendre.
+      Meme sous-echantillonnage (~20 blocs/fichier). 85 spectres retenus (PS-*.csv ecartes :
+      standard de calibration polystyrene, pas un echantillon de materiau).
+    - Sample 16/Extracted spectra : points de mesure deja extraits/reduits par les auteurs
+      (fichier a 2 lignes : axe puis intensite), gardes integralement sans sous-echantillonnage.
+      89 spectres retenus (flakes 1-5).
+    - Sample 1/MEG_1_C_spectra.csv ecarte : matrice transposee (axe en colonne au lieu de
+      ligne), format isole different des 6 autres fichiers "_spectra" de ce sample, pas
+      traite (1 seul fichier, jugement : pas rentable d'ecrire un cas special pour lui seul).
+    - Sample 3, 6 : confirmes sans aucun spectre brut (uniquement pics deja ajustes en
+      csv/xlsx, ou docx) - rien d'exploitable.
+  Total deuxieme passe : 1097 spectres supplementaires, 54 nouveaux echantillons.
+  La remarque des lignes Sample 9/10 existantes a ete mise a jour (l'ancienne mention
+  "seuls 2 des 12 echantillons" etait devenue fausse).
 
 Zenodo_10931524 (graphite rhomboedrique, zrbyte/ramantools) :
   133 fichiers .txt (exports WITec), 57 ecartes (fichiers *--Information.txt, metadonnees
@@ -197,5 +222,6 @@ carbone graphene        Zenodo_10008276      1464             9
 carbone graphite Mendeley_n8w8w3fhhp_v4        80             6
 carbone graphite        Zenodo_10931524        69            10
 
-Total ajoute : 1617 spectres, 29 echantillons
-Nouveau total data/stage : 3330 spectres, 273 echantillons
+Total ajoute (premiere passe) : 1617 spectres, 29 echantillons
+Total ajoute (deuxieme passe, cartes depilees) : 1097 spectres, 54 echantillons
+Nouveau total data/stage : 4427 spectres, 327 echantillons
