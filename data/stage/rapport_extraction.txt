@@ -167,3 +167,35 @@ carbone          graphene        Zenodo_21321257         5             1
 carbone          graphite                  RRUFF         1             1
 carbone oxyde de graphene Mendeley_n4nts7hvvx_v2         5             5
    h-BN              h-BN         Zenodo_7799200       101             1
+
+--- Ajout 2026-12 : 4 nouvelles sources externes (scripts/ajouter_sources_externes_2026-12.py) ---
+
+Zenodo_10008276 (VAMAS/TWA41, comparaison interlabo graphene CVD, Turner et al.) :
+  1867 fichiers dans le zip officiel, repartis sur 12 echantillons/labos ; seuls 2
+  (Sample 9, Sample 10) contenaient des spectres bruts .txt exploitables (les 10
+  autres : uniquement pics ajustes csv/xlsx ou images) -> 1464 spectres retenus sur 1488 .txt.
+  Couches/substrat non confirmes depuis l'article, laisses a "inconnu".
+
+Zenodo_10931524 (graphite rhomboedrique, zrbyte/ramantools) :
+  133 fichiers .txt (exports WITec), 57 ecartes (fichiers *--Information.txt, metadonnees
+  pas des spectres) -> 69 spectres retenus. Couches lues du nom de fichier (ex: "7layer")
+  quand disponible.
+
+Mendeley_n8w8w3fhhp_v4 (graphite nucleaire ET-10, auto-lubrification sous argon) :
+  80 spectres bruts (6 conditions : Ar20/Ar600 x Disk/Pebble + 2 references).
+  Longueur d'onde laser non documentee dans le depot.
+
+Mendeley_bjkct6pwx5_v4 (WS2 en matrice epoxy) :
+  4 spectres (Pristine, AA2.5, AA5.0, AA7.5 - fraction/traitement non detaille).
+
+Note : Zenodo_10008276 figurait deja comme piste "LECTEUR A ECRIRE" dans le pipeline
+data/Raw d'origine (voir plus haut, jamais complete) ; cet ajout le complete via data/stage.
+
+famille materiau                 source  spectres  echantillons
+    TMD      WS2 Mendeley_bjkct6pwx5_v4         4             4
+carbone graphene        Zenodo_10008276      1464             9
+carbone graphite Mendeley_n8w8w3fhhp_v4        80             6
+carbone graphite        Zenodo_10931524        69            10
+
+Total ajoute : 1617 spectres, 29 echantillons
+Nouveau total data/stage : 3330 spectres, 273 echantillons
